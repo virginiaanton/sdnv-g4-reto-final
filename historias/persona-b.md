@@ -20,7 +20,7 @@
 
 | Fase | Historia | Horas | Marcas | Estado |
 | --- | --- | --- | --- | --- |
-| 0 | [US-00 · Repositorio y convenciones](#us-00) | 1 | bloqueante | Pendiente |
+| 0 | [US-00 · Repositorio y convenciones](#us-00) | 1 | bloqueante | Hecho |
 | 0 | [US-01 · Escenario de partida y datos del escenario](persona-a.md#us-01) | 2 | bloqueante | Pendiente |
 | 0 | [US-02 · Cerrar las dudas pendientes](#us-02) | 1 | | Pendiente |
 | 1 | [US-14 · Imágenes de access y cpe con Ryu](#us-14) | 3 | entrega | Pendiente |
@@ -39,7 +39,7 @@ US-01 la hacéis las dos, cada una en su VM; su detalle está en el fichero de A
 <a id="us-00"></a>
 ### US-00 · Repositorio y convenciones
 
-**Estado:** Pendiente · **Horas:** 1 · **Depende de:** — · **Bloquea a:** todas
+**Estado:** Hecho · **Horas:** 1 · **Depende de:** — · **Bloquea a:** todas
 
 Repositorio privado en GitHub (`virginiaanton/sdnv-g4-reto-final`), con la compañera como colaboradora. Contiene el código de la asignatura **sin su historial** (un solo commit inicial nuestro) y la planificación. El `README.md` es todavía el de la asignatura; el del grupo se escribe en US-30.
 

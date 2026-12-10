@@ -33,7 +33,7 @@ Fase 4  Entrega                         Las dos: US-40, US-41
 
 | Historia | Persona | Horas | Depende de | Marcas | Estado |
 | --- | --- | --- | --- | --- | --- |
-| [US-00 · Repositorio y convenciones](historias/persona-b.md#us-00) | B | 1 | — | bloqueante | Pendiente |
+| [US-00 · Repositorio y convenciones](historias/persona-b.md#us-00) | B | 1 | — | bloqueante | Hecho |
 | [US-01 · Escenario de partida y datos del escenario](historias/persona-a.md#us-01) | A y B | 2 | — | bloqueante | Pendiente |
 | [US-02 · Cerrar las dudas pendientes](historias/persona-b.md#us-02) | B | 1 | — | | Pendiente |
 

@@ -51,3 +51,5 @@ vnf-wan.tf
 post-deployment.tf
 !dev*.tfvars
 dev2.tfvars
+# dev2.tfvars solo tiene direcciones IP: se versiona
+!tf/dev2.tfvars

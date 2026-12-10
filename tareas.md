@@ -20,7 +20,7 @@ Resumen de quién hace qué en cada fase. Los pasos y las pruebas de cada histor
 
 | Persona | Historia | Horas | Estado |
 | --- | --- | --- | --- |
-| B | [US-00 · Repositorio y convenciones](historias/persona-b.md#us-00) | 1 | Pendiente |
+| B | [US-00 · Repositorio y convenciones](historias/persona-b.md#us-00) | 1 | Hecho |
 | A y B | [US-01 · Escenario de partida y datos del escenario](historias/persona-a.md#us-01) | 2 cada una | Pendiente |
 | B | [US-02 · Cerrar las dudas pendientes](historias/persona-b.md#us-02) | 1 | Pendiente |
 
