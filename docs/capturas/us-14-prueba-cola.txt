@@ -1,0 +1,24 @@
+== puertos de brint
+axscpe
+== ovsdb_addr
+
+== cola
+[{"switch_id": "0000000000000020", "command_result": {"result": "success", "details": {"0": {"config": {"max-rate": "6500000"}}, "1": {"config": {"min-rate": "2600000"}}}}}]
+== regla
+[{"switch_id": "0000000000000020", "command_result": [{"result": "success", "details": "QoS added. : qos_id=1"}]}]
+== ovs-vsctl list qos
+_uuid               : c91198f7-9110-4f32-b516-37fae8db2b95
+external_ids        : {}
+other_config        : {max-rate="6500000"}
+queues              : {0=a397f018-97db-4e2d-bd91-213e49b0e7d1, 1=a2405e7d-93ac-43af-b374-f71a43492d55}
+type                : linux-htb
+== tc en axscpe
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 6500Kbit burst 1563b cburst 1563b 
+class htb 1:fffe root rate 6500Kbit ceil 6500Kbit burst 1499b cburst 1499b 
+class htb 1:2 parent 1:fffe prio 0 rate 2600Kbit ceil 6500Kbit burst 1563b cburst 1563b 
+== flujos
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x1, duration=0.024s, table=0, n_packets=0, n_bytes=0, priority=1,udp,nw_dst=192.168.255.254,tp_dst=5005 actions=set_queue:1,goto_table:1
+ cookie=0x0, duration=5.158s, table=0, n_packets=0, n_bytes=0, priority=0 actions=goto_table:1
+ cookie=0x0, duration=5.158s, table=1, n_packets=0, n_bytes=0, priority=1,ipv6 actions=drop
+ cookie=0x0, duration=5.158s, table=1, n_packets=0, n_bytes=0, priority=0 actions=CONTROLLER:65535

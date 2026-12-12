@@ -1,0 +1,53 @@
+== 1. Arrancar OVS
+ * /etc/openvswitch/conf.db does not exist
+ * Creating empty database /etc/openvswitch/conf.db
+ * Starting ovsdb-server
+ * system ID not configured, please use --system-id
+ * Configuring Open vSwitch system IDs
+ * Starting ovs-vswitchd
+ * Enabling remote OVSDB managers
+== 2. Arrancar Ryu con las tres aplicaciones
+== 3. Crear un brint de prueba controlado por Ryu
+06e727bc-9bf2-4809-919c-9038652ee6a1
+    Bridge brint
+        Controller "tcp:127.0.0.1:6633"
+        Port brint
+            Interface brint
+                type: internal
+    ovs_version: "2.5.9"
+== 4. Ryu ve el switch (rest_conf_switch)
+[]
+== 5. La API de QoS responde (rest_qos)
+[{"switch_id": "0000000000000020", "command_result": []}]
+== 6. Reglas que ha puesto qos_simple_switch_13
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x0, duration=3.058s, table=0, n_packets=0, n_bytes=0, priority=0 actions=goto_table:1
+ cookie=0x0, duration=3.059s, table=1, n_packets=0, n_bytes=0, priority=1,ipv6 actions=drop
+ cookie=0x0, duration=3.059s, table=1, n_packets=0, n_bytes=0, priority=0 actions=CONTROLLER:65535
+== 7. Resto de la imagen
+Linux 5f37f2a43731 5.15.0-194-generic #204-Ubuntu SMP Wed Sep 2 13:09:23 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+iptables v1.6.0
+-rwxrwx--x 1 root root 5227 Dec 12 10:03 /vnx_config_nat
+Reto final SDNV 2026-27 - Grupo G4
+Klaudia Nicole Pietras Rys
+Virginia Antón Yuste
+== Log de Ryu
+loading app ryu.app.rest_qos
+loading app ryu.app.qos_simple_switch_13
+loading app ryu.app.rest_conf_switch
+loading app ryu.controller.ofp_handler
+instantiating app None of DPSet
+creating context dpset
+instantiating app None of ConfSwitchSet
+creating context conf_switch
+creating context wsgi
+instantiating app ryu.app.rest_conf_switch of ConfSwitchAPI
+instantiating app ryu.app.qos_simple_switch_13 of SimpleSwitch13
+instantiating app ryu.controller.ofp_handler of OFPHandler
+instantiating app ryu.app.rest_qos of RestQoSAPI
+(37) wsgi starting up on http://0.0.0.0:8080
+[QoS][INFO] dpid=0000000000000020: Join qos switch.
+(37) accepted ('127.0.0.1', 58790)
+127.0.0.1 - - [12/Dec/2026 10:11:57] "GET /v1.0/conf/switches HTTP/1.1" 200 109 0.003656
+(37) accepted ('127.0.0.1', 58800)
+127.0.0.1 - - [12/Dec/2026 10:11:57] "GET /qos/rules/all HTTP/1.1" 200 165 0.001743
