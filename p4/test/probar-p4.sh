@@ -5,11 +5,17 @@
 #
 #   docker run --rm --privileged -v $PWD/p4:/p4 p4lang/behavioral-model bash /p4/test/probar-p4.sh
 #
+# Para probar la imagen de la wan (US-16), que ya lleva el programa en /p4/sdedge.json:
+#
+#   docker run --rm --privileged -e JSON=/p4/sdedge.json -v $PWD/p4/test:/p4/test \
+#     <cuenta>/vnf-wan-p4 bash /p4/test/probar-p4.sh
+#
 # Monta un switch BMv2 con tres puertos y una "sede" de prueba en el puerto 1,
 # carga las reglas de la sede 1 y comprueba por qué puerto sale cada tráfico.
 
 set -e
 REGLAS=/p4/test/reglas-site1.txt
+JSON=${JSON:-/p4/build/sdedge.json}   # programa compilado que carga BMv2
 CLI="simple_switch_CLI --thrift-port 9090"
 
 echo "== Preparación"
@@ -35,9 +41,24 @@ ip netns exec sede ip neigh add 10.20.2.200 lladdr 02:00:00:00:02:c8 dev h1   # 
 ip netns exec sede ip neigh add 10.20.2.2   lladdr 02:00:00:00:02:02 dev h1   # h2
 ip netns exec sede ip neigh add 10.20.0.254 lladdr 00:00:00:00:00:20 dev h1   # voip-gw
 
-echo "== Arrancar BMv2 con sdedge.json"
-simple_switch -i 1@sw1 -i 2@sw2 -i 3@sw3 --thrift-port 9090 /p4/build/sdedge.json > /tmp/bmv2.log 2>&1 &
-until echo | $CLI > /dev/null 2>&1; do sleep 1; done
+echo "== Arrancar BMv2 con $JSON"
+if [ ! -f "$JSON" ]; then
+    echo "ERROR: no existe $JSON (¿falta compilar o la variable JSON es incorrecta?)"
+    exit 1
+fi
+simple_switch -i 1@sw1 -i 2@sw2 -i 3@sw3 --thrift-port 9090 "$JSON" > /tmp/bmv2.log 2>&1 &
+BMV2_PID=$!
+# Esperar a que BMv2 acepte conexiones de la CLI, como mucho 20 segundos
+for i in $(seq 1 20); do
+    echo | $CLI > /dev/null 2>&1 && break
+    if ! kill -0 $BMV2_PID 2>/dev/null; then
+        echo "ERROR: simple_switch se ha parado al arrancar. Su salida:"
+        cat /tmp/bmv2.log
+        exit 1
+    fi
+    sleep 1
+done
+echo | $CLI > /dev/null 2>&1 || { echo "ERROR: BMv2 no responde tras 20 s. Su salida:"; cat /tmp/bmv2.log; exit 1; }
 
 echo "== Cargar las reglas de la sede 1"
 $CLI < $REGLAS

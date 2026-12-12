@@ -53,3 +53,4 @@ post-deployment.tf
 dev2.tfvars
 # dev2.tfvars solo tiene direcciones IP: se versiona
 !tf/dev2.tfvars
+img/vnf-wan-p4/sdedge.json
