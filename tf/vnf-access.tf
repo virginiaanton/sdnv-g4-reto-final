@@ -3,7 +3,7 @@ provider "kubernetes" {
 }
 
 resource "kubernetes_pod_v1" "vnf_access" {
-  for_each = local.vnf_access_instances   
+  for_each = local.vnf_access_instances
 
   metadata {
     name      = "vnf-access-${each.key}"
@@ -26,16 +26,24 @@ resource "kubernetes_pod_v1" "vnf_access" {
   spec {
     container {
       name  = "vnf-access"
-      image = "educaredes/vnf-access"
+      image = "virginiaanton/vnf-access-of"
 
-     command = [
-  "/bin/sh",
-  "-c",
-  <<-EOT
+      command = [
+        "/bin/sh",
+        "-c",
+        <<-EOT
     set -e -x
     /usr/share/openvswitch/scripts/ovs-ctl start
     while [ ! -e /var/run/openvswitch/db.sock ]; do
       echo '...Esperando OVS...'
+      sleep 1
+    done
+
+    # Ryu local (D-001)
+    nohup ryu-manager ryu.app.rest_qos ryu.app.qos_simple_switch_13 \
+      ryu.app.rest_conf_switch > /var/log/ryu.log 2>&1 &
+    until curl -s http://127.0.0.1:8080/v1.0/conf/switches > /dev/null; do
+      echo '...Esperando a Ryu...'
       sleep 1
     done
 
@@ -50,10 +58,17 @@ resource "kubernetes_pod_v1" "vnf_access" {
     echo "IP local (access): $SELF_IP"
     echo "IP remota (cpe): $CPE_IP"
 
-    ip link del vxlan2 2>/dev/null || true 
-    ip link del axscpe 2>/dev/null || true 
+    ip link del vxlan2 2>/dev/null || true
+    ip link del axscpe 2>/dev/null || true
 
     ovs-vsctl add-br brint
+    # brint controlado por Ryu (OpenFlow 1.3)
+    ovs-vsctl set bridge brint protocols=OpenFlow13
+    ovs-vsctl set bridge brint other-config:datapath-id=0000000000000010
+    ovs-vsctl set-fail-mode brint secure
+    ovs-vsctl set-controller brint tcp:127.0.0.1:6633
+    # OVSDB para las colas de QoS
+    ovs-vsctl set-manager ptcp:6632
     ip link set brint up
     ifconfig net${each.value.netnum} ${each.value.vnftunip}/24
 
@@ -105,7 +120,7 @@ resource "kubernetes_pod_v1" "vnf_access" {
 
     sleep infinity
   EOT
-]
+      ]
 
 
       security_context {
@@ -115,8 +130,8 @@ resource "kubernetes_pod_v1" "vnf_access" {
         }
       }
     }
-    }
   }
+}
 
 #########################################################################
 #  Servicio headless para descubrir la IP del pod access                       #
@@ -134,6 +149,29 @@ resource "kubernetes_service_v1" "vnf_access" {
     cluster_ip = "None"
     selector = {
       "k8s-app" = "vnf-access-${each.key}"
+    }
+  }
+}
+
+# API REST de Ryu por NodePort: 31890 sede 1, 31891 sede 2 (D-007)
+
+resource "kubernetes_service_v1" "vnf_access_ryu" {
+  for_each = local.vnf_access_instances
+
+  metadata {
+    name      = "vnf-access-${each.key}-ryu"
+    namespace = "rdsv"
+  }
+
+  spec {
+    type = "NodePort"
+    selector = {
+      "k8s-app" = "vnf-access-${each.key}"
+    }
+    port {
+      port        = 8080
+      target_port = 8080
+      node_port   = 31889 + each.value.netnum
     }
   }
 }
