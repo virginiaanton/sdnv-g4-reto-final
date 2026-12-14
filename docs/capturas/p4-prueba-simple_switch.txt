@@ -1,0 +1,208 @@
+Unable to find image 'p4lang/behavioral-model:latest' locally
+latest: Pulling from p4lang/behavioral-model
+245c91b0e5fd: Pulling fs layer
+29f86d321caa: Pulling fs layer
+3b3441a32d0f: Pulling fs layer
+22f1c6dfc0ca: Pulling fs layer
+8ea3fb7f4f81: Pulling fs layer
+7190cb45b949: Pulling fs layer
+4290efd55834: Pulling fs layer
+17e4510c1f4e: Pulling fs layer
+35b56cf98deb: Pulling fs layer
+846d41655ec5: Pulling fs layer
+5339c6a9b3e2: Pulling fs layer
+a0daa2fe2d6c: Pulling fs layer
+3118e749d9de: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+a2766f124813: Pulling fs layer
+22f1c6dfc0ca: Waiting
+8ea3fb7f4f81: Waiting
+7190cb45b949: Waiting
+4290efd55834: Waiting
+35b56cf98deb: Waiting
+17e4510c1f4e: Waiting
+846d41655ec5: Waiting
+3118e749d9de: Waiting
+5339c6a9b3e2: Waiting
+4f4fb700ef54: Waiting
+a0daa2fe2d6c: Waiting
+a2766f124813: Waiting
+2c9e20b82838: Pulling fs layer
+2c9e20b82838: Waiting
+5a91c59c4ad8: Pulling fs layer
+5a91c59c4ad8: Waiting
+3b3441a32d0f: Verifying Checksum
+3b3441a32d0f: Download complete
+245c91b0e5fd: Download complete
+29f86d321caa: Verifying Checksum
+29f86d321caa: Download complete
+8ea3fb7f4f81: Verifying Checksum
+8ea3fb7f4f81: Download complete
+22f1c6dfc0ca: Verifying Checksum
+22f1c6dfc0ca: Download complete
+7190cb45b949: Verifying Checksum
+7190cb45b949: Download complete
+17e4510c1f4e: Verifying Checksum
+17e4510c1f4e: Download complete
+35b56cf98deb: Verifying Checksum
+35b56cf98deb: Download complete
+846d41655ec5: Verifying Checksum
+846d41655ec5: Download complete
+5339c6a9b3e2: Verifying Checksum
+5339c6a9b3e2: Download complete
+4290efd55834: Verifying Checksum
+4290efd55834: Download complete
+a0daa2fe2d6c: Verifying Checksum
+a0daa2fe2d6c: Download complete
+3118e749d9de: Verifying Checksum
+3118e749d9de: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+245c91b0e5fd: Pull complete
+a2766f124813: Verifying Checksum
+a2766f124813: Download complete
+2c9e20b82838: Verifying Checksum
+2c9e20b82838: Download complete
+29f86d321caa: Pull complete
+3b3441a32d0f: Pull complete
+22f1c6dfc0ca: Pull complete
+8ea3fb7f4f81: Pull complete
+7190cb45b949: Pull complete
+4290efd55834: Pull complete
+17e4510c1f4e: Pull complete
+35b56cf98deb: Pull complete
+846d41655ec5: Pull complete
+5339c6a9b3e2: Pull complete
+a0daa2fe2d6c: Pull complete
+3118e749d9de: Pull complete
+4f4fb700ef54: Pull complete
+a2766f124813: Pull complete
+2c9e20b82838: Pull complete
+5a91c59c4ad8: Verifying Checksum
+5a91c59c4ad8: Download complete
+5a91c59c4ad8: Pull complete
+Digest: sha256:34336e5655d2c794d13f401d379da61a3d4b472c5e38440c633ad9716fdecd12
+Status: Downloaded newer image for p4lang/behavioral-model:latest
+== Preparación
+debconf: delaying package configuration, since apt-utils is not installed
+== Arrancar BMv2 con /p4/build/sdedge.json
+== Cargar las reglas de la sede 1
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-0a:14:02:c0 &&& ff:ff:ff:c0
+action:              forward
+runtime data:        00:02
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-00:00:00:00:00:20 &&& ff:ff:ff:ff:ff:ff	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:02
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:02 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:01
+Entry has been added with handle 2
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-ff:ff:ff:ff:ff:ff &&& ff:ff:ff:ff:ff:ff	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              broadcast
+runtime data:        00:01
+Entry has been added with handle 3
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:03
+Entry has been added with handle 4
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:03 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:01
+Entry has been added with handle 5
+RuntimeCmd: Creating multicast group 1
+RuntimeCmd: Creating node with rid 0 , port map 1100 and lag map 
+node was created with handle 0
+RuntimeCmd: Associating node 0 to multicast group 1
+RuntimeCmd: 
+== Pruebas (3 paquetes cada una)
+Teléfono de la otra sede -> 10.20.2.200: MPLS (puerto 2) = 3, Internet (puerto 3) = 0   [esperado: MPLS 3, Internet 0]
+PC de la otra sede       -> 10.20.2.2: MPLS (puerto 2) = 0, Internet (puerto 3) = 3   [esperado: MPLS 0, Internet 3]
+voip-gw (por su MAC)     -> 10.20.0.254: MPLS (puerto 2) = 3, Internet (puerto 3) = 0   [esperado: MPLS 3, Internet 0]
+Equipo sin MAC conocida  -> 10.20.2.50: MPLS (puerto 2) = 3, Internet (puerto 3) = 3   [esperado: ARP de broadcast: al menos 1 por cada puerto]
+== Entradas de la tabla
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: ==========
+TABLE ENTRIES
+**********
+Dumping entry 0x0
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   0a1402c0 &&& ffffffc0
+Priority: 1
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x1
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000020 &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x2
+Match key:
+* standard_metadata.ingress_port: TERNARY   0002 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 01
+**********
+Dumping entry 0x3
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   ffffffffffff &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 3
+Action entry: MyIngress.broadcast - 01
+**********
+Dumping entry 0x4
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 03
+**********
+Dumping entry 0x5
+Match key:
+* standard_metadata.ingress_port: TERNARY   0003 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 01
+==========
+Dumping default entry
+Action entry: MyIngress.drop - 
+==========
+RuntimeCmd: 
+== Contadores de cada entrada (handle 0 a 5, en el orden del fichero de reglas)
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[0]= (294 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[1]= (294 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[2]= (0 bytes, 0 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[3]= (126 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[4]= (294 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[5]= (0 bytes, 0 packets)
+RuntimeCmd: 
