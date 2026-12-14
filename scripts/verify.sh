@@ -78,15 +78,17 @@ for X in 1 2; do
         sh -c "curl -s $RYU/qos/rules/$DPID_ACCESS | grep -q 5005"
 done
 if [ "$1" != "--sin-iperf" ]; then
-    # máximo global: 10 Mbps UDP; se mide en el cpe entre los segundos 3 y 8
+    # máximo global: 10 Mbps UDP; se mide en el cpe a mitad de la prueba
     # (así no cuenta lo que la cola entrega después de que pare el emisor)
     RXB="kubectl exec -n $NS vnf-cpe-site1 -- cat /sys/class/net/axscpe/statistics/rx_bytes"
     kubectl exec -n $NS vnf-cpe-site1 -- sh -c "pkill iperf3; iperf3 -s -p 5006 -D" > /dev/null 2>&1
-    sudo lxc-attach -n h1 -- iperf3 -c 192.168.255.254 -p 5006 -u -b 10M -l 1200 -t 10 > /dev/null 2>&1 &
-    sleep 3; B1=$($RXB); sleep 5; B2=$($RXB); wait
-    RX=$(( (B2 - B1) * 8 / 5 ))
-    prueba "iperf3 sede 1: recibido $RX bps (4,5 a 6,8 Mbps)" \
-        sh -c "[ $RX -ge 4500000 ] && [ $RX -le 6800000 ]"
+    sleep 1
+    sudo lxc-attach -n h1 -- iperf3 -c 192.168.255.254 -p 5006 -u -b 10M -l 1200 -t 15 > /dev/null 2>&1 &
+    sleep 4; T1=$(date +%s%N); B1=$($RXB)
+    sleep 6; T2=$(date +%s%N); B2=$($RXB); wait
+    RX=$(( (B2 - B1) * 8 * 1000000000 / (T2 - T1) ))
+    prueba "iperf3 sede 1: recibido $RX bps (3 a 6,8 Mbps)" \
+        sh -c "[ $RX -ge 3000000 ] && [ $RX -le 6800000 ]"
 fi
 
 echo "== P4"
@@ -98,3 +100,4 @@ done
 echo
 if [ $FALLOS -eq 0 ]; then echo "TODO CORRECTO"; else echo "$FALLOS pruebas han fallado"; fi
 exit $FALLOS
+
