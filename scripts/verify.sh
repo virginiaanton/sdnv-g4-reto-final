@@ -3,7 +3,7 @@
 # Uso: scripts/verify.sh [--sin-iperf]
 
 NS=${SDWNS:-rdsv}
-GNMIC="gnmic -u admin -p NokiaSrl1! --skip-verify"
+GNMIC="gnmic -u admin -p NokiaSrl1! --skip-verify -e json_ietf"
 DPID_ACCESS=0000000000000010
 FALLOS=0
 
@@ -24,6 +24,11 @@ for s in site1 site2; do
         prueba "vnf-$k-$s en Running" \
             sh -c "kubectl get pod -n $NS vnf-$k-$s -o jsonpath='{.status.phase}' | grep -q Running"
     done
+done
+
+# tras recrear los pods, el router de cada sede puede tener en ARP la MAC del cpe antiguo
+for s in site1 site2; do
+    kubectl exec -n $NS vnf-cpe-$s -- ping -c 1 -W 1 192.168.255.253 > /dev/null 2>&1
 done
 
 echo "== Conectividad"
@@ -73,12 +78,15 @@ for X in 1 2; do
         sh -c "curl -s $RYU/qos/rules/$DPID_ACCESS | grep -q 5005"
 done
 if [ "$1" != "--sin-iperf" ]; then
-    # máximo global: 10 Mbps UDP -> <= 6,5 Mbps
+    # máximo global: 10 Mbps UDP; se mide en el cpe entre los segundos 3 y 8
+    # (así no cuenta lo que la cola entrega después de que pare el emisor)
+    RXB="kubectl exec -n $NS vnf-cpe-site1 -- cat /sys/class/net/axscpe/statistics/rx_bytes"
     kubectl exec -n $NS vnf-cpe-site1 -- sh -c "pkill iperf3; iperf3 -s -p 5006 -D" > /dev/null 2>&1
-    RX=$(sudo lxc-attach -n h1 -- iperf3 -c 192.168.255.254 -p 5006 -u -b 10M -l 1200 -t 10 -J 2>/dev/null \
-        | jq '(.end.sum.bits_per_second // 0) * (1 - (.end.sum.lost_percent // 0) / 100)')
-    prueba "iperf3 sede 1: recibido ${RX%.*} bps <= 6,7 Mbps" \
-        sh -c "[ \"\$(echo '$RX > 0 && $RX <= 6700000' | bc)\" = 1 ]"
+    sudo lxc-attach -n h1 -- iperf3 -c 192.168.255.254 -p 5006 -u -b 10M -l 1200 -t 10 > /dev/null 2>&1 &
+    sleep 3; B1=$($RXB); sleep 5; B2=$($RXB); wait
+    RX=$(( (B2 - B1) * 8 / 5 ))
+    prueba "iperf3 sede 1: recibido $RX bps (4,5 a 6,8 Mbps)" \
+        sh -c "[ $RX -ge 4500000 ] && [ $RX -le 6800000 ]"
 fi
 
 echo "== P4"
