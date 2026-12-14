@@ -1,0 +1,6 @@
+[{"name":"interface-status","timestamp":1797263798312010273,"tags":{"interface_name":"ethernet-1/2","source":"isp2","subscription-name":"interface-status"},"values":{"/srl_nokia-interfaces:interface/admin-state":"disable"}},{"name":"interface-status","timestamp":1797263798312010273,"tags":{"interface_name":"ethernet-1/2","source":"isp2","subscription-name":"interface-status"},"values":{"/srl_nokia-interfaces:interface/oper-state":"down"}}]
+[{"name":"interface-status","timestamp":1797263803533991395,"tags":{"interface_name":"ethernet-1/2","source":"isp2","subscription-name":"interface-status"},"values":{"/srl_nokia-interfaces:interface/admin-state":"enable"}}]
+[{"name":"interface-status","timestamp":1797263803584126328,"tags":{"interface_name":"ethernet-1/2","source":"isp2","subscription-name":"interface-status"},"values":{"/srl_nokia-interfaces:interface/oper-state":"up"}}]
+[2026-12-14 15:57:13,594] ERROR Error processing message, terminating consumer process:  (kafka.tools.ConsoleConsumer$)
+org.apache.kafka.common.errors.TimeoutException
+Processed a total of 3 messages
