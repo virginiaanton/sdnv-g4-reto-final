@@ -1,0 +1,11 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on net1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+6 packets captured
+6 packets received by filter
+0 packets dropped by kernel
+17:53:34.653316 IP 10.20.1.200 > 10.20.2.200: ICMP echo request, id 637, seq 1, length 64
+17:53:34.653988 IP 10.20.2.200 > 10.20.1.200: ICMP echo reply, id 637, seq 1, length 64
+17:53:35.656171 IP 10.20.1.200 > 10.20.2.200: ICMP echo request, id 637, seq 2, length 64
+17:53:35.658383 IP 10.20.2.200 > 10.20.1.200: ICMP echo reply, id 637, seq 2, length 64
+17:53:36.656849 IP 10.20.1.200 > 10.20.2.200: ICMP echo request, id 637, seq 3, length 64
+17:53:36.659197 IP 10.20.2.200 > 10.20.1.200: ICMP echo reply, id 637, seq 3, length 64

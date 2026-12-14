@@ -1,0 +1,118 @@
+## wan-site1
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: ==========
+TABLE ENTRIES
+**********
+Dumping entry 0x0
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   0a1402c0 &&& ffffffc0
+Priority: 1
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x1
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000020 &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x2
+Match key:
+* standard_metadata.ingress_port: TERNARY   0002 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 01
+**********
+Dumping entry 0x3
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   ffffffffffff &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 3
+Action entry: MyIngress.broadcast - 01
+**********
+Dumping entry 0x4
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 03
+**********
+Dumping entry 0x5
+Match key:
+* standard_metadata.ingress_port: TERNARY   0003 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 01
+==========
+Dumping default entry
+Action entry: MyIngress.drop - 
+==========
+RuntimeCmd: 
+## wan-site2
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: ==========
+TABLE ENTRIES
+**********
+Dumping entry 0x0
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   0a1401c0 &&& ffffffc0
+Priority: 1
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x1
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000020 &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x2
+Match key:
+* standard_metadata.ingress_port: TERNARY   0002 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 01
+**********
+Dumping entry 0x3
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   ffffffffffff &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 3
+Action entry: MyIngress.broadcast - 01
+**********
+Dumping entry 0x4
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 03
+**********
+Dumping entry 0x5
+Match key:
+* standard_metadata.ingress_port: TERNARY   0003 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 01
+==========
+Dumping default entry
+Action entry: MyIngress.drop - 
+==========
+RuntimeCmd: 
