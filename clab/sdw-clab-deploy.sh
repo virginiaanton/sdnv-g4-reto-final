@@ -8,7 +8,8 @@ sudo ovs-vsctl --may-exist add-br Internet
 sudo ovs-vsctl --may-exist add-br ExtNet1
 sudo ovs-vsctl --may-exist add-br ExtNet2
 # topología e isp*.cfg locales
-sudo containerlab deploy --topo sdedge-nfv-internet.yaml
+sudo mkdir -p /tmp/.clab && sudo cp sdedge-nfv-internet.yaml isp1.cfg isp2.cfg /tmp/.clab/
+sudo containerlab deploy --topo /tmp/.clab/sdedge-nfv-internet.yaml
 
 echo 'Done!'
 
