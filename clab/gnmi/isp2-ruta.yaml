@@ -1,0 +1,4 @@
+# isp2: ruta a ExtNet1 por isp1
+Name_NextHop: hacia-isp1
+IP_NextHop: 10.100.3.1
+Target_IP_Prefix: 10.100.1.0/24

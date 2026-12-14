@@ -1,0 +1,3 @@
+# isp1 hacia Internet
+IF_NAME: ethernet-1/2
+IF_IP_PREFIX: 10.100.3.1/24

@@ -1,14 +1,43 @@
 #!/bin/bash
 
+cd "$(dirname "$0")"
+
 echo 'Deploying containerlab Internet scenario...'
 
 sudo ovs-vsctl --may-exist add-br Internet
 sudo ovs-vsctl --may-exist add-br ExtNet1
 sudo ovs-vsctl --may-exist add-br ExtNet2
-sudo mkdir -p /tmp/.clab
-sudo curl -L -s https://raw.githubusercontent.com/educaredes/terraform-sdwan/refs/heads/main/clab/isp1.cfg -o /tmp/.clab/isp1.cfg
-sudo curl -L -s https://raw.githubusercontent.com/educaredes/terraform-sdwan/refs/heads/main/clab/isp2.cfg -o /tmp/.clab/isp2.cfg
-sudo containerlab deploy --topo https://raw.githubusercontent.com/educaredes/terraform-sdwan/refs/heads/main/clab/sdedge-nfv-internet.yaml
+# topología e isp*.cfg locales
+sudo containerlab deploy --topo sdedge-nfv-internet.yaml
+
+echo 'Done!'
+
+echo ''
+echo ''
+
+# Direcciones y rutas de isp1 e isp2 por gNMI (US-10)
+GNMIC="gnmic -u admin -p NokiaSrl1! --skip-verify"
+ISP1=clab-sdedge-nfv-internet-isp1:57400
+ISP2=clab-sdedge-nfv-internet-isp2:57400
+
+# esperar a que gNMI responda
+for R in $ISP1 $ISP2; do
+    echo "Esperando a que gNMI responda en $R..."
+    for i in $(seq 1 60); do
+        $GNMIC -a $R capabilities > /dev/null 2>&1 && break
+        sleep 2
+    done
+done
+
+echo 'Configuring isp1 via gNMI...'
+$GNMIC -a $ISP1 set --request-file configure_ip_address.yaml --request-vars gnmi/isp1-e1-1.yaml
+$GNMIC -a $ISP1 set --request-file configure_ip_address.yaml --request-vars gnmi/isp1-e1-2.yaml
+$GNMIC -a $ISP1 set --request-file configure_ip_routing.yaml --request-vars gnmi/isp1-ruta.yaml
+
+echo 'Configuring isp2 via gNMI...'
+$GNMIC -a $ISP2 set --request-file configure_ip_address.yaml --request-vars gnmi/isp2-e1-1.yaml
+$GNMIC -a $ISP2 set --request-file configure_ip_address.yaml --request-vars gnmi/isp2-e1-2.yaml
+$GNMIC -a $ISP2 set --request-file configure_ip_routing.yaml --request-vars gnmi/isp2-ruta.yaml
 
 echo 'Done!'
 
