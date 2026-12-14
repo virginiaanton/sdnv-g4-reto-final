@@ -3,7 +3,7 @@
 #########################################################################
 
 resource "kubernetes_pod_v1" "vnf_cpe" {
-  for_each = local.vnf_cpe_instances   # site1 y site2
+  for_each = local.vnf_cpe_instances # site1 y site2
 
   metadata {
     name      = "vnf-cpe-${each.key}"
@@ -14,25 +14,32 @@ resource "kubernetes_pod_v1" "vnf_cpe" {
     }
 
     annotations = {
-  "k8s.v1.cni.cncf.io/networks" = jsonencode([
-    {
-      name      = "extnet${each.value.netnum}"    
-      interface = "net${each.value.netnum}"        
+      "k8s.v1.cni.cncf.io/networks" = jsonencode([
+        {
+          name      = "extnet${each.value.netnum}"
+          interface = "net${each.value.netnum}"
+        }
+      ])
     }
-  ])
-}
-}
+  }
 
   spec {
     container {
       name  = "vnf-cpe"
-      image = "educaredes/vnf-cpe"
+      image = "virginiaanton/vnf-cpe-of"
       command = [
         "/bin/sh", "-c",
         <<-EOT
           set -e -x
           /usr/share/openvswitch/scripts/ovs-ctl start
           while [ ! -e /var/run/openvswitch/db.sock ]; do echo '...Esperando OVS…'; sleep 1; done
+
+          ################################ Ryu local (D-001)
+          nohup ryu-manager ryu.app.rest_qos ryu.app.qos_simple_switch_13 \
+            ryu.app.rest_conf_switch > /var/log/ryu.log 2>&1 &
+          until curl -s http://127.0.0.1:8080/v1.0/conf/switches > /dev/null; do
+            echo '...Esperando a Ryu...'; sleep 1
+          done
 
           ################################ [1] Resolver ACCESS
           while true; do
@@ -45,6 +52,13 @@ resource "kubernetes_pod_v1" "vnf_cpe" {
           ################################ BRINT  (access ↔ cpe)
           # 1. Crear bridge OVS dentro del contenedor CPE
           ovs-vsctl add-br brint
+
+          # 1b. brint controlado por Ryu (OpenFlow 1.3)
+          ovs-vsctl set bridge brint protocols=OpenFlow13
+          ovs-vsctl set bridge brint other-config:datapath-id=0000000000000020
+          ovs-vsctl set-fail-mode brint secure
+          ovs-vsctl set-controller brint tcp:127.0.0.1:6633
+          ovs-vsctl set-manager ptcp:6632
 
           # 2. Asignar IP interna al bridge (LAN cliente)
           ifconfig brint 192.168.255.254/24
@@ -94,10 +108,10 @@ resource "kubernetes_pod_v1" "vnf_cpe" {
           # WAN_IP ya está resuelto. Sólo queda crear el bridge y túneles.
           ip route add $WAN_IP/32 via 169.254.1.1
           ovs-vsctl add-br brwan
-          ifconfig brwan mtu 1400          
-          ifconfig brwan up  
+          ifconfig brwan mtu 1400
+          ifconfig brwan up
 
-          # 1. Crear túnel VXLAN ID 5 hacia vnf:wan              
+          # 1. Crear túnel VXLAN ID 5 hacia vnf:wan
           ip link add cpewan type vxlan id 5 remote $WAN_IP dstport 8741 dev eth0
           ovs-vsctl add-port brwan cpewan
           ifconfig cpewan up
@@ -134,5 +148,26 @@ resource "kubernetes_service_v1" "vnf_cpe" {
   spec {
     cluster_ip = "None"
     selector   = { "k8s-app" = "vnf-cpe-${each.key}" }
+  }
+}
+
+# API REST de Ryu por NodePort: 31892 sede 1, 31893 sede 2 (D-007)
+
+resource "kubernetes_service_v1" "vnf_cpe_ryu" {
+  for_each = local.vnf_cpe_instances
+
+  metadata {
+    name      = "vnf-cpe-${each.key}-ryu"
+    namespace = "rdsv"
+  }
+
+  spec {
+    type     = "NodePort"
+    selector = { "k8s-app" = "vnf-cpe-${each.key}" }
+    port {
+      port        = 8080
+      target_port = 8080
+      node_port   = 31891 + each.value.netnum
+    }
   }
 }
