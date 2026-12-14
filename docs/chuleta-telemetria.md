@@ -13,9 +13,9 @@ docker logs -f gnmic        # ver que conecta con isp1 e isp2
 2. En Graph, escribir `in_octets` y elegir la métrica que sugiere (anotar el nombre exacto en docs/datos-escenario.md).
 3. Consultas para el oral (cambiar el nombre si la métrica se llama distinto):
 ```
-rate(interface_statistics_in_octets{source="isp1", interface_name="ethernet-1/2"}[30s]) * 8
-rate(interface_statistics_out_octets{source="isp1"}[30s]) * 8
-rate(interface_statistics_in_packets{source="isp2"}[30s])
+rate(srl_nokia_interfaces_interface_statistics_in_octets{source="isp1", interface_name="ethernet-1/2"}[30s]) * 8
+rate(srl_nokia_interfaces_interface_statistics_out_octets{source="isp1"}[30s]) * 8
+rate(srl_nokia_interfaces_interface_statistics_in_packets{source="isp2"}[30s])
 ```
 `rate()` = cuánto sube el contador por segundo de media en la ventana `[30s]`. Por 8 = de bytes a bits.
 El aviso que sale con rate() se ignora (Nota 9).
