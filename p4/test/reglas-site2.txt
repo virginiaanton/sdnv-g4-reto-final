@@ -1,0 +1,9 @@
+table_add sdwan_fwd forward 1&&&0x1ff 0&&&0 0x0a1401c0&&&0xffffffc0 => 2 1
+table_add sdwan_fwd forward 1&&&0x1ff 0x000000000020&&&0xffffffffffff 0&&&0 => 2 2
+table_add sdwan_fwd forward 2&&&0x1ff 0&&&0 0&&&0 => 1 2
+table_add sdwan_fwd broadcast 1&&&0x1ff 0xffffffffffff&&&0xffffffffffff 0&&&0 => 1 3
+table_add sdwan_fwd forward 1&&&0x1ff 0&&&0 0&&&0 => 3 4
+table_add sdwan_fwd forward 3&&&0x1ff 0&&&0 0&&&0 => 1 4
+mc_mgrp_create 1
+mc_node_create 0 2 3
+mc_node_associate 1 0
