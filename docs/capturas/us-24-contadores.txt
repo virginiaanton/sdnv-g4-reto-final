@@ -1,0 +1,6 @@
+sdwan_counter[0]= (588 bytes, 6 packets)
+sdwan_counter[1]= (378 bytes, 5 packets)
+sdwan_counter[2]= (966 bytes, 11 packets)
+sdwan_counter[3]= (42 bytes, 1 packets)
+sdwan_counter[4]= (672 bytes, 8 packets)
+sdwan_counter[5]= (756 bytes, 10 packets)
