@@ -1,0 +1,22 @@
+[
+  {
+    "switch_id": "0000000000000010",
+    "command_result": {
+      "result": "success",
+      "details": {
+        "axscpe": {
+          "0": {
+            "config": {
+              "max-rate": "6500000"
+            }
+          },
+          "1": {
+            "config": {
+              "min-rate": "2600000"
+            }
+          }
+        }
+      }
+    }
+  }
+]
