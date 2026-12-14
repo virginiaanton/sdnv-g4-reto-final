@@ -78,12 +78,15 @@ Estado: **Propuesta** · **Aceptada** · **Sustituida**
 
 ### D-006 Cómo se rellenan las tablas P4
 - Fecha / autora: 10/12/2026 / equipo
-- Estado: Propuesta
+- Estado: ACeptada (12/12/2026, comprobado en US-15 y US-16)
 - Contexto: el reto pide "utilizar un controlador para poblar las tablas del programa P4".
 - Opciones consideradas: un script que carga las reglas con `simple_switch_CLI` (Thrift); o un controlador con P4Runtime (`simple_switch_grpc` y `p4runtime-shell`).
 - Decisión: script `p4/controller/p4-controller.sh <sede>` que genera las reglas de la sede y las carga con `kubectl exec ... simple_switch_CLI`. Lo lanza `tf/post-p4.tf`. P4Runtime solo si sobra tiempo.
 - Por qué: no hay que instalar nada en la VM ni abrir puertos, y el riesgo es menor con el plazo que tenemos.
-- Consecuencias: hay que comprobar en qué sentido ordena `simple_switch_CLI` las prioridades de las entradas ternarias (es distinto al de P4Runtime), con una prueba de dos entradas que se solapen (US-15).
+- Consecuencias: en `simple_switch_CLI` gana la entrada con el número de prioridad MÁS BAJO
+  (comprobado con `p4/test/probar-p4.sh`: un paquete a 10.20.2.200 casa con `to-voip`, prioridad 1,
+  y con `to-cpe`, prioridad 4, y sale por MPLS). Las reglas usan 1 = más importante y 4 = menos.
+  El controlador de US-24 tiene que usar el mismo sentido. En P4Runtime sería al revés.
 
 ### D-007 NodePorts
 - Fecha / autora: 10/12/2026 / equipo
