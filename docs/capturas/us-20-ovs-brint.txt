@@ -1,0 +1,20 @@
+== vnf-access-site1
+    Bridge brint
+        Controller "tcp:127.0.0.1:6633"
+            is_connected: true
+        fail_mode: secure
+== vnf-cpe-site1
+    Bridge brint
+        Controller "tcp:127.0.0.1:6633"
+            is_connected: true
+        fail_mode: secure
+== vnf-access-site2
+    Bridge brint
+        Controller "tcp:127.0.0.1:6633"
+            is_connected: true
+        fail_mode: secure
+== vnf-cpe-site2
+    Bridge brint
+        Controller "tcp:127.0.0.1:6633"
+            is_connected: true
+        fail_mode: secure

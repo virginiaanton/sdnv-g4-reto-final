@@ -1,0 +1,15 @@
+## Reglas wan2 tras relanzar ryu-flows.sh
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x3151b, duration=72.974s, table=0, n_packets=3, n_bytes=294, priority=45002,ip,in_port=1,nw_dst=10.20.1.192/26 actions=output:2
+ cookie=0x2, duration=73.004s, table=0, n_packets=10, n_bytes=756, priority=40000,in_port=3 actions=output:1
+ cookie=0x1, duration=72.998s, table=0, n_packets=10, n_bytes=756, priority=40000,in_port=1 actions=output:3
+ cookie=0x31512, duration=72.986s, table=0, n_packets=11, n_bytes=966, priority=45001,in_port=2 actions=output:1
+ cookie=0x31511, duration=72.990s, table=0, n_packets=1, n_bytes=42, priority=45000,in_port=1,dl_dst=ff:ff:ff:ff:ff:ff actions=FLOOD
+ cookie=0x31513, duration=72.981s, table=0, n_packets=7, n_bytes=630, priority=45001,in_port=1,dl_dst=00:00:00:00:00:20 actions=output:2
+## Flujos aprendidos por Ryu en access-site1 (US-20)
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x0, duration=3916.942s, table=0, n_packets=76, n_bytes=6004, priority=0 actions=goto_table:1
+ cookie=0x0, duration=3916.947s, table=1, n_packets=25, n_bytes=1846, priority=1,ipv6 actions=drop
+ cookie=0x0, duration=734.659s, table=1, n_packets=21, n_bytes=1722, priority=1,in_port=1,dl_src=02:fd:00:04:04:03,dl_dst=b6:7f:17:76:84:4c actions=output:2
+ cookie=0x0, duration=734.655s, table=1, n_packets=20, n_bytes=1680, priority=1,in_port=2,dl_src=b6:7f:17:76:84:4c,dl_dst=02:fd:00:04:04:03 actions=output:1
+ cookie=0x0, duration=3916.947s, table=1, n_packets=12, n_bytes=896, priority=0 actions=CONTROLLER:65535
