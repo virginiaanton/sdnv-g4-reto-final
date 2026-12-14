@@ -1,0 +1,6 @@
+NAME         AGE
+accessnet1   3d23h
+accessnet2   3d23h
+extnet1      3d23h
+extnet2      3d23h
+mplswan      3d23h
