@@ -1,0 +1,124 @@
+/usr/local/bin/simple_switch_grpc
+== Preparación
+debconf: delaying package configuration, since apt-utils is not installed
+== Arrancar BMv2 con /p4/build/sdedge.json
+== Cargar las reglas de la sede 1
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-0a:14:02:c0 &&& ff:ff:ff:c0
+action:              forward
+runtime data:        00:02
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-00:00:00:00:00:20 &&& ff:ff:ff:ff:ff:ff	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:02
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:02 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:01
+Entry has been added with handle 2
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-ff:ff:ff:ff:ff:ff &&& ff:ff:ff:ff:ff:ff	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              broadcast
+runtime data:        00:01
+Entry has been added with handle 3
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:01 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:03
+Entry has been added with handle 4
+RuntimeCmd: Adding entry to ternary match table sdwan_fwd
+match key:           TERNARY-00:03 &&& 01:ff	TERNARY-00:00:00:00:00:00 &&& 00:00:00:00:00:00	TERNARY-00:00:00:00 &&& 00:00:00:00
+action:              forward
+runtime data:        00:01
+Entry has been added with handle 5
+RuntimeCmd: Creating multicast group 1
+RuntimeCmd: Creating node with rid 0 , port map 1100 and lag map 
+node was created with handle 0
+RuntimeCmd: Associating node 0 to multicast group 1
+RuntimeCmd: 
+== Pruebas (3 paquetes cada una)
+Teléfono de la otra sede -> 10.20.2.200: MPLS (puerto 2) = 3, Internet (puerto 3) = 0   [esperado: MPLS 3, Internet 0]
+PC de la otra sede       -> 10.20.2.2: MPLS (puerto 2) = 0, Internet (puerto 3) = 3   [esperado: MPLS 0, Internet 3]
+voip-gw (por su MAC)     -> 10.20.0.254: MPLS (puerto 2) = 3, Internet (puerto 3) = 0   [esperado: MPLS 3, Internet 0]
+Equipo sin MAC conocida  -> 10.20.2.50: MPLS (puerto 2) = 3, Internet (puerto 3) = 3   [esperado: ARP de broadcast: al menos 1 por cada puerto]
+== Entradas de la tabla
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: ==========
+TABLE ENTRIES
+**********
+Dumping entry 0x0
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   0a1402c0 &&& ffffffc0
+Priority: 1
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x1
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000020 &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 02
+**********
+Dumping entry 0x2
+Match key:
+* standard_metadata.ingress_port: TERNARY   0002 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 2
+Action entry: MyIngress.forward - 01
+**********
+Dumping entry 0x3
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   ffffffffffff &&& ffffffffffff
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 3
+Action entry: MyIngress.broadcast - 01
+**********
+Dumping entry 0x4
+Match key:
+* standard_metadata.ingress_port: TERNARY   0001 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 03
+**********
+Dumping entry 0x5
+Match key:
+* standard_metadata.ingress_port: TERNARY   0003 &&& 01ff
+* ethernet.dstAddr              : TERNARY   000000000000 &&& 000000000000
+* ipv4.dstAddr                  : TERNARY   00000000 &&& 00000000
+Priority: 4
+Action entry: MyIngress.forward - 01
+==========
+Dumping default entry
+Action entry: MyIngress.drop - 
+==========
+RuntimeCmd: 
+== Contadores de cada entrada (handle 0 a 5, en el orden del fichero de reglas)
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[0]= (294 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[1]= (294 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[2]= (0 bytes, 0 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[3]= (126 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[4]= (294 bytes, 3 packets)
+RuntimeCmd: this is the direct counter for table MyIngress.sdwan_fwd
+sdwan_counter[5]= (0 bytes, 0 packets)
+RuntimeCmd: 
