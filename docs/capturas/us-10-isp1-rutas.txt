@@ -1,0 +1,81 @@
+[
+  {
+    "source": "clab-sdedge-nfv-internet-isp1:57400",
+    "timestamp": 1797262236827388421,
+    "time": "2026-12-14T16:30:36.827388421+01:00",
+    "updates": [
+      {
+        "Path": "srl_nokia-network-instance:network-instance[name=default]/srl_nokia-static-routes:static-routes",
+        "values": {
+          "srl_nokia-network-instance:network-instance/srl_nokia-static-routes:static-routes": {
+            "admin-state": "enable",
+            "route": [
+              {
+                "admin-state": "enable",
+                "follow": {
+                  "next-longest": false
+                },
+                "installed": true,
+                "metric": 1,
+                "next-hop-group": "default",
+                "preference": 5,
+                "prefix": "0.0.0.0/0"
+              },
+              {
+                "admin-state": "enable",
+                "follow": {
+                  "next-longest": false
+                },
+                "installed": true,
+                "metric": 1,
+                "next-hop-group": "hacia-isp2",
+                "preference": 5,
+                "prefix": "10.100.2.0/24"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "clab-sdedge-nfv-internet-isp1:57400",
+    "timestamp": 1797262236828456955,
+    "time": "2026-12-14T16:30:36.828456955+01:00",
+    "updates": [
+      {
+        "Path": "srl_nokia-network-instance:network-instance[name=default]/srl_nokia-next-hop-groups:next-hop-groups",
+        "values": {
+          "srl_nokia-network-instance:network-instance/srl_nokia-next-hop-groups:next-hop-groups": {
+            "group": [
+              {
+                "admin-state": "enable",
+                "name": "default",
+                "nexthop": [
+                  {
+                    "admin-state": "enable",
+                    "index": 1,
+                    "ip-address": "10.0.0.2",
+                    "resolve": true
+                  }
+                ]
+              },
+              {
+                "admin-state": "enable",
+                "name": "hacia-isp2",
+                "nexthop": [
+                  {
+                    "admin-state": "enable",
+                    "index": 1,
+                    "ip-address": "10.100.3.2",
+                    "resolve": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
