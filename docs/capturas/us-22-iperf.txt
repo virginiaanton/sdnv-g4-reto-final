@@ -1,0 +1,81 @@
+## Prueba 1: solo puerto 5006 (cola 0)
+Connecting to host 192.168.255.254, port 5006
+[  5] local 10.20.1.2 port 51929 connected to 192.168.255.254 port 5006
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   1.00-2.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   2.00-3.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   3.00-4.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   4.00-5.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   5.00-6.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   6.00-7.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   7.00-8.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   8.00-9.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   9.00-10.00  sec  1.19 MBytes  9.99 Mbits/sec  1041  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec  11.9 MBytes  10.0 Mbits/sec  0.000 ms  0/10416 (0%)  sender
+[  5]   0.00-10.00  sec  8.58 MBytes  7.20 Mbits/sec  3.901 ms  0/10416 (0%)  receiver
+
+iperf Done.
+## Prueba 2: solo puerto 5005 (cola 1)
+Connecting to host 192.168.255.254, port 5005
+[  5] local 10.20.1.2 port 41544 connected to 192.168.255.254 port 5005
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   1.00-2.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   2.00-3.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   3.00-4.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   4.00-5.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   5.00-6.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   6.00-7.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   7.00-8.00   sec  1.19 MBytes  10.0 Mbits/sec  1043  
+[  5]   8.00-9.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   9.00-10.00  sec  1.19 MBytes  9.99 Mbits/sec  1041  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec  11.9 MBytes  10.0 Mbits/sec  0.000 ms  0/10416 (0%)  sender
+[  5]   0.00-10.00  sec  7.93 MBytes  6.65 Mbits/sec  0.489 ms  0/10415 (0%)  receiver
+
+iperf Done.
+## Prueba 3: 5005 y 5006 a la vez
+### 5005
+Connecting to host 192.168.255.254, port 5005
+[  5] local 10.20.1.2 port 43398 connected to 192.168.255.254 port 5005
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   1.00-2.00   sec  1.19 MBytes  10.0 Mbits/sec  1043  
+[  5]   2.00-3.01   sec  1.18 MBytes  9.85 Mbits/sec  1033  
+[  5]   3.01-4.00   sec  1.20 MBytes  10.1 Mbits/sec  1049  
+[  5]   4.00-5.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   5.00-6.01   sec  1.19 MBytes  9.85 Mbits/sec  1038  
+[  5]   6.01-7.00   sec  1.19 MBytes  10.1 Mbits/sec  1043  
+[  5]   7.00-8.02   sec  1.20 MBytes  9.88 Mbits/sec  1044  
+[  5]   8.02-9.00   sec  1.19 MBytes  10.2 Mbits/sec  1043  
+[  5]   9.00-10.00  sec  1.18 MBytes  9.85 Mbits/sec  1029  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec  11.9 MBytes  9.99 Mbits/sec  0.000 ms  0/10405 (0%)  sender
+[  5]   0.00-10.00  sec  5.58 MBytes  4.68 Mbits/sec  1.231 ms  0/8507 (0%)  receiver
+
+iperf Done.
+### 5006
+Connecting to host 192.168.255.254, port 5006
+[  5] local 10.20.1.2 port 45456 connected to 192.168.255.254 port 5006
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec  1.19 MBytes  9.98 Mbits/sec  1041  
+[  5]   1.00-2.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   2.00-3.01   sec  1.19 MBytes  9.86 Mbits/sec  1039  
+[  5]   3.01-4.00   sec  1.20 MBytes  10.1 Mbits/sec  1044  
+[  5]   4.00-5.00   sec  1.19 MBytes  10.0 Mbits/sec  1042  
+[  5]   5.00-6.02   sec  1.19 MBytes  9.85 Mbits/sec  1042  
+[  5]   6.02-7.00   sec  1.19 MBytes  10.2 Mbits/sec  1042  
+[  5]   7.00-8.00   sec  1.19 MBytes  9.99 Mbits/sec  1041  
+[  5]   8.00-9.00   sec  1.19 MBytes  9.92 Mbits/sec  1038  
+[  5]   9.00-10.01  sec  1.19 MBytes  9.94 Mbits/sec  1038  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.01  sec  11.9 MBytes  9.99 Mbits/sec  0.000 ms  0/10409 (0%)  sender
+[  5]   0.00-10.01  sec  1.26 MBytes  1.06 Mbits/sec  82.958 ms  0/8435 (0%)  receiver
+
+iperf Done.

@@ -1,0 +1,37 @@
+[
+  {
+    "switch_id": "0000000000000010",
+    "command_result": [
+      {
+        "qos": [
+          {
+            "priority": 1,
+            "dl_type": "IPv4",
+            "nw_proto": "UDP",
+            "tp_dst": 5005,
+            "qos_id": 1,
+            "nw_dst": "192.168.255.254",
+            "actions": [
+              {
+                "queue": "1"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "dl_type": "IPv4",
+            "nw_proto": "TCP",
+            "tp_dst": 5005,
+            "qos_id": 2,
+            "nw_dst": "192.168.255.254",
+            "actions": [
+              {
+                "queue": "1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

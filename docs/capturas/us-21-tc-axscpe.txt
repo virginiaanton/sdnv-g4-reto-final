@@ -1,0 +1,3 @@
+class htb 1:1 parent 1:fffe prio 0 rate 11200bit ceil 6500Kbit burst 1463b cburst 1463b 
+class htb 1:fffe root rate 6500Kbit ceil 6500Kbit burst 1399b cburst 1399b 
+class htb 1:2 parent 1:fffe prio 0 rate 2600Kbit ceil 6500Kbit burst 1463b cburst 1463b 
