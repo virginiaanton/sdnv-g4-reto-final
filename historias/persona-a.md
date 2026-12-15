@@ -30,7 +30,7 @@
 | 2 | [US-21 · Configurador de QoS de G4](#us-21) | 3 | | Hecho |
 | 2 | [US-22 · Validación de la QoS con iperf3](#us-22) | 3 | | Hecho |
 | 3 | [US-31 · Script de verificación automática](#us-31) | 3 | | Hecho |
-| 3 | [US-32 · Panel de Grafana (opcional)](#us-32) | 2 | | Pendiente |
+| 3 | [US-32 · Panel de Grafana (opcional)](#us-32) | 2 | | Hecho |
 
 ---
 
@@ -286,7 +286,7 @@ Como profesora en el examen, quiero ver con iperf3 que se cumplen los requisitos
 <a id="us-32"></a>
 ### US-32 · Panel de Grafana (opcional)
 
-**Estado:** Pendiente · **Horas:** 2 · **Depende de:** US-12
+**Estado:** Hecho · **Horas:** 2 · **Depende de:** US-12
 
 Solo si al empezar la fase 3 todo lo mínimo funciona (D-011). Grafana como un servicio más de `docker-compose.yaml` (puerto 3000), con la fuente de datos Prometheus y el panel cargados con ficheros de *provisioning* en `docker/grafana/`, para que aparezcan sin configurar nada en la web. Panel con la tasa de entrada y salida por interfaz de cada router.
 

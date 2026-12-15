@@ -71,7 +71,7 @@ Fase 4  Entrega                         Las dos: US-40, US-41
 | --- | --- | --- | --- | --- | --- |
 | [US-30 · Arranque y parada con un solo script](historias/persona-b.md#us-30) | B | 4 | US-13, US-21, US-24 | bloqueante | Hecho |
 | [US-31 · Script de verificación automática](historias/persona-a.md#us-31) | A | 3 | US-22, US-24 | | Hecho |
-| [US-32 · Panel de Grafana (opcional)](historias/persona-a.md#us-32) | A | 2 | US-12 | | Pendiente |
+| [US-32 · Panel de Grafana (opcional)](historias/persona-a.md#us-32) | A | 2 | US-12 | | Hecho |
 | [US-33 · Despliegue desde cero, de punta a punta](plan.md#us-33) | A y B | 3 | US-30, US-31 | integración | Pendiente |
 
 **H3: Desde cero.** En una VM recién arrancada, `scripts/deploy-all.sh` lo levanta todo y `scripts/verify.sh` da todo correcto, en las dos VM.

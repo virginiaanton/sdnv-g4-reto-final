@@ -16,6 +16,11 @@
   CORRECTO  t2 -> voip-gw (10.20.0.254)
   CORRECTO  h2 -> s1 (10.100.3.3)
   CORRECTO  h2 -> 8.8.8.8
+== TCP entre sedes
+  CORRECTO  h1 -> h2 por TCP (Internet)
+  CORRECTO  t1 -> t2 por TCP (MPLS)
+  CORRECTO  h2 -> h1 por TCP (Internet)
+  CORRECTO  t2 -> t1 por TCP (MPLS)
 == isp1 e isp2 (gNMI)
   CORRECTO  isp1 ethernet-1/1 = 10.100.1.254/24
   CORRECTO  isp1 ethernet-1/2 = 10.100.3.1/24
@@ -37,7 +42,7 @@
   CORRECTO  sede 1: reglas al puerto 5005
   CORRECTO  sede 2: colas (6,5 Mbps / 2,6 Mbps)
   CORRECTO  sede 2: reglas al puerto 5005
-  CORRECTO  iperf3 sede 1: recibido 6451409 bps (3 a 6,8 Mbps)
+  CORRECTO  iperf3 sede 1: recibido 6158010 bps (3 a 6,8 Mbps)
 == P4
   CORRECTO  wan-site1: 6 entradas en sdwan_fwd
   CORRECTO  wan-site2: 6 entradas en sdwan_fwd

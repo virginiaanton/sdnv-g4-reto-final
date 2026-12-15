@@ -56,7 +56,7 @@ Las dos tocáis Terraform, pero en ficheros distintos: A en `vnf-access.tf`, `vn
 | --- | --- | --- | --- |
 | B | [US-30 · Arranque y parada con un solo script](historias/persona-b.md#us-30) | 4 | Hecho |
 | A | [US-31 · Script de verificación automática](historias/persona-a.md#us-31) | 3 | Hecho |
-| A | [US-32 · Panel de Grafana (opcional)](historias/persona-a.md#us-32) | 2 | Pendiente |
+| A | [US-32 · Panel de Grafana (opcional)](historias/persona-a.md#us-32) | 2 | Hecho |
 | A y B | [US-33 · Despliegue desde cero, de punta a punta](plan.md#us-33) | 3 cada una | Pendiente |
 
 ## Fase 4: Entrega

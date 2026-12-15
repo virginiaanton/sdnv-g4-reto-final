@@ -133,3 +133,55 @@ Estado: **Propuesta** · **Aceptada** · **Sustituida**
 - Contexto: el tráfico de la sede viaja dentro de dos túneles VXLAN (bcg → access y access → cpe).
 - Decisión: UDP con `-l 1200`.
 - Por qué: con el tamaño por defecto los paquetes se fragmentarían o se perderían y las medidas no valdrían.
+
+### D-013 microk8s no rehace sus certificados al cambiar las IPs
+- Fecha / autora: 15/12/2026 / equipo
+- Estado: Propuesta
+- Contexto: tras añadir Grafana, `deploy-all.sh` dejaba las KNF en *Pending* y `verify.sh` daba fallos que al repetir desaparecían. El servicio `apiserver-kicker` de microk8s compara cada 5 s las IPs de la VM (`hostname -I`) con las de su certificado; si cambian, rehace el certificado, reinicia Kubernetes y mata los contenedores de todos los pods. Containerlab añade y quita IPs en cada arranque y parada (`172.20.20.1`, `10.0.0.2`, `10.0.0.6`): solo el 15/12 pasó 17 veces. Con la VM cargada, Kubernetes no se recuperaba a tiempo (*leader election* perdida, scheduler sin arrancar).
+  Con eso resuelto quedaba una segunda causa: justo después de desplegar, la CPU se satura. Grafana era lo que más gastaba, porque en cada despliegue creaba su base de datos desde cero (826 migraciones). dqlite tardaba más de 30 s en responder, el controller-manager perdía la elección de líder y kubelite (un solo proceso con todo Kubernetes) se cerraba unos 5 minutos.
+- Opciones consideradas: quitar carga a la VM (Grafana al final, menos healthchecks de Kafka); evitar la regeneración con el fichero `no-cert-reissue` que microk8s comprueba antes de rehacer los certificados; alargar aún más los plazos de la elección de líder (microk8s ya usa 60 s / 30 s); o desactivarla.
+- Decisión:
+  - `deploy-all.sh` crea `/var/snap/microk8s/current/var/lock/no-cert-reissue`.
+  - `deploy-all.sh` añade `--leader-elect=false` a `args/kube-controller-manager` y `args/kube-scheduler` si falta, y reinicia kubelite solo esa vez.
+  - Grafana guarda su base de datos en el volumen `grafana-data` (sobrevive a `docker compose down`) y está limitado a 1 CPU.
+  - `deploy-all.sh` espera a que Grafana responda antes de Terraform y, después, a que los pods estén *Ready*.
+  - `verify.sh` no empieza si Kubernetes no responde y avisa si microk8s se reinicia durante las pruebas.
+- Por qué: ataca las causas y no el síntoma. `kubectl` usa `10.0.2.15:16443`, que ya está en el certificado, así que no hace falta rehacerlo. Con un solo nodo no hay a quién ceder el liderazgo, así que la elección no aporta nada y solo sirve para tumbar kubelite cuando la VM va lenta. Probado el 15/12: con la opción, kubelite arranca en 6 s y el scheduler coloca pods.
+- Consecuencias: si cambiara la IP de `eth0` de la VM, habría que borrar el fichero para que microk8s rehaga el certificado (y volver a crearlo después). Para empezar Grafana desde cero: `docker volume rm telemetria_grafana-data` con todo parado. Afecta a `scripts/deploy-all.sh`, `scripts/verify.sh` y `docker/docker-compose.yaml`.
+
+### D-014 Medida del iperf3 de `verify.sh` dentro del pod
+- Fecha / autora: 15/12/2026 / equipo
+- Estado: Aceptada
+- Contexto: la prueba del máximo global de QoS (US-31) daba valores muy distintos con la misma configuración: 3,4, 6,5, 6,6 y 9,2 Mbps. Con 9,2 Mbps salía FALLO aunque la QoS estaba bien: en el `access` de la sede 1, `tc -s qdisc show dev axscpe` tenía la cola HTB con techo de 6500 Kbit y había descartado 6656 paquetes en ese iperf, con unos 5,8 Mbps de media. Por `axscpe` no podían pasar 9,2 Mbps.
+  La causa era la forma de medir. `verify.sh` leía `rx_bytes` de `axscpe` en el `cpe` con dos `kubectl exec` separados, tomaba la hora fuera del pod y dividía entre los 6 s de espera. Con la VM cargada (*load average* de 40 a 60), cada `kubectl exec` tardaba un tiempo distinto (medido: 1,1 s y 0,5 s). Si la segunda lectura se retrasa 2,5 s más que la primera, se cuentan 8,5 s de tráfico y se dividen entre 6: los 6,5 Mbps reales salen como 9,2. En sentido contrario, la medida sale por debajo (3,4 Mbps).
+- Opciones consideradas: cronometrar cada `kubectl exec` y corregir con lo que tarda; medir con los contadores de `tc` en el `access`; o hacer las dos lecturas y la espera dentro del pod, en un solo `kubectl exec`.
+- Decisión: un solo `kubectl exec` en `vnf-cpe-site1` que lee `rx_bytes`, espera 6 s, vuelve a leer y devuelve la diferencia. La ventana se abre a los 2 s de un iperf de 20 s. El rango aceptado sigue siendo de 3 a 6,8 Mbps.
+- Por qué: el retraso de `kubectl` solo desplaza el principio de la ventana, no cambia su duración. Probado el 15/12: 4,53 Mbps dentro del pod, frente a 4,8 Mbps que contó `tc` en el `access` en el mismo iperf.
+  Primero se usó la ventana a los 4 s de un iperf de 15 s, pero con la VM cargada `kubectl exec` tardaba tanto en arrancar que parte de la ventana caía después del iperf: midió 2,8 y 3,1 Mbps cuando `tc` contaba 5,8 de media. Con 20 s y apertura a los 2 s, `kubectl exec` puede tardar hasta 12 s sin que la ventana se salga del iperf.
+- Consecuencias:
+  - Afecta a `scripts/verify.sh`.
+  - Para comprobar a mano si la QoS limita, lo más fiable es mirar `dropped` en `kubectl exec -n rdsv vnf-access-site1 -- tc -s qdisc show dev axscpe` antes y después de un iperf.
+  - Con la VM tan cargada, el iperf solo llega a unos 4,5 Mbps, aunque el techo es 6,5. Si la VM va aún más justa, podría bajar de 3 Mbps y dar un FALLO que tampoco sería de la QoS.
+
+### D-015 Hosts de las sedes sin *checksum offload*
+- Fecha / autora: 15/12/2026 / equipo
+- Estado: Aceptada
+- Contexto: el TCP y el UDP entre las sedes no funcionaban, aunque los pings sí, así que `verify.sh` salía todo CORRECTO. Un iperf3 de h1 a h2 se colgaba o daba `control socket has closed unexpectedly`.
+  Capturando en h1, h2 y en los pods `wan` y `cpe` de las dos sedes se vio que:
+  - el SYN de h1 llegaba bien a h2;
+  - la respuesta de h2 (SYN-ACK) recorría todo el camino (wan2 → cpe2 → túnel `sr1sr2` → cpe1 → wan1), pero casi siempre con el checksum TCP mal: `0x175a`, el mismo valor "a medio hacer" con el que sale de h2. h1 la descartaba.
+  La causa: con *checksum offload*, el kernel del host deja el checksum de TCP y UDP pendiente para que lo complete la tarjeta. Los veth, OVS y los túneles VXLAN conservan ese estado, y BMv2 (la `wan`) lee y reenvía los paquetes tal cual, así que nadie lo completa. Lo que ya hace `vnf-wan.tf` (offload desactivado en las interfaces del pod `wan`) solo afecta a lo que transmite ese pod, no a lo que le llega de las sedes. El ICMP no se ve afectado porque su checksum siempre se calcula completo.
+- Opciones consideradas:
+  - recalcular los checksums de TCP y UDP en el programa P4 (más complejo, y más trabajo para BMv2);
+  - desactivar el offload en las `access` y `cpe` (sus imágenes no traen `ethtool`; habría que rehacerlas);
+  - desactivar el offload en los routers r1 y r2;
+  - desactivarlo en los hosts que generan el tráfico.
+- Decisión: `ethtool -K eth1 tx off` en el `exec seq="on_boot"` de h1, t1, h2, t2 y voip-gw en `vnx/sdedge_nfv_sedes.xml`. `verify.sh` añade pruebas TCP (iperf3 de 2 s a 1 Mbps) de h1 ↔ h2 (Internet) y t1 ↔ t2 (MPLS), con los servidores iperf3 que ya tienen todos los hosts en el puerto 5201.
+- Por qué: es el cambio más pequeño y se aplica donde nace el problema, en los hosts. Probado el 15/12:
+  - con el offload activado, el TCP de h1 a h2 falla (se agota el tiempo) y de 4 conexiones conecta 1;
+  - sin offload conecta 5 de 5, la prueba TCP pasa en 2 s y un iperf3 UDP de 5 Mbps recibe 4,1 Mbps.
+- Consecuencias:
+  - Afecta a `vnx/sdedge_nfv_sedes.xml` y `scripts/verify.sh`.
+  - Si se añade otro host a las sedes, también necesita la línea de `ethtool`.
+  - Tráfico que nazca en otro sitio y cruce la `wan` (por ejemplo, desde r1 o r2) seguiría expuesto.
+  - Las pruebas TCP dependen del servidor iperf3 del puerto 5201: si alguien está usando ese servidor a la vez, darían FALLO.
