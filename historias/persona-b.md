@@ -23,12 +23,12 @@
 | 0 | [US-00 · Repositorio y convenciones](#us-00) | 1 | bloqueante | Hecho |
 | 0 | [US-01 · Escenario de partida y datos del escenario](persona-a.md#us-01) | 2 | bloqueante | Pendiente |
 | 0 | [US-02 · Cerrar las dudas pendientes](#us-02) | 1 | | Pendiente |
-| 1 | [US-14 · Imágenes de access y cpe con Ryu](#us-14) | 3 | entrega | Pendiente |
-| 1 | [US-15 · Programa P4 de la KNF wan](#us-15) | 6 | bloqueante | Pendiente |
-| 1 | [US-16 · Imagen Docker de wan con BMv2](#us-16) | 3 | | Pendiente |
-| 2 | [US-23 · KNF wan con BMv2 desplegada con Terraform](#us-23) | 4 | integración | Pendiente |
-| 2 | [US-24 · Controlador P4 y política SD-WAN](#us-24) | 5 | entrega | Pendiente |
-| 3 | [US-30 · Arranque y parada con un solo script](#us-30) | 4 | bloqueante | Pendiente |
+| 1 | [US-14 · Imágenes de access y cpe con Ryu](#us-14) | 3 | entrega | Hecho |
+| 1 | [US-15 · Programa P4 de la KNF wan](#us-15) | 6 | bloqueante | Hecho |
+| 1 | [US-16 · Imagen Docker de wan con BMv2](#us-16) | 3 | | Hecho |
+| 2 | [US-23 · KNF wan con BMv2 desplegada con Terraform](#us-23) | 4 | integración | Hecho |
+| 2 | [US-24 · Controlador P4 y política SD-WAN](#us-24) | 5 | entrega | Hecho |
+| 3 | [US-30 · Arranque y parada con un solo script](#us-30) | 4 | bloqueante | Hecho |
 
 US-01 la hacéis las dos, cada una en su VM; su detalle está en el fichero de A.
 
@@ -71,7 +71,7 @@ Preguntar en el foro de Moodle las dudas 2 y 4 de la [sección 2 del plan](../pl
 <a id="us-14"></a>
 ### US-14 · Imágenes de access y cpe con Ryu
 
-**Estado:** Pendiente · **Horas:** 3 · **Depende de:** US-01 · **Bloquea a:** US-20
+**Estado:** Hecho · **Horas:** 3 · **Depende de:** US-01 · **Bloquea a:** US-20
 
 Imágenes de `access` y `cpe` con OVS, Ryu y la aplicación de QoS de la P1.2, para que A pueda controlar `brint` por OpenFlow desde dentro de cada KNF (D-001, D-002).
 
@@ -91,7 +91,7 @@ Imágenes de `access` y `cpe` con OVS, Ryu y la aplicación de QoS de la P1.2, p
 <a id="us-15"></a>
 ### US-15 · Programa P4 de la KNF wan
 
-**Estado:** Pendiente · **Horas:** 6 · **Depende de:** US-01 · **Bloquea a:** US-16, US-23, US-24
+**Estado:** Hecho · **Horas:** 6 · **Depende de:** US-01 · **Bloquea a:** US-16, US-23, US-24
 
 Un programa P4 (arquitectura v1model) cuyas tablas permitan las mismas decisiones que las reglas OpenFlow de la `wan` en la P3.2. Puertos de BMv2 con los mismos números que en la P3.2 (D-005): 1 = `axswan` (access), 2 = `net1` (MPLS), 3 = `cpewan` (cpe).
 
@@ -123,7 +123,7 @@ Un programa P4 (arquitectura v1model) cuyas tablas permitan las mismas decisione
 <a id="us-16"></a>
 ### US-16 · Imagen Docker de wan con BMv2
 
-**Estado:** Pendiente · **Horas:** 3 · **Depende de:** US-15 · **Bloquea a:** US-23
+**Estado:** Hecho · **Horas:** 3 · **Depende de:** US-15 · **Bloquea a:** US-23
 
 `img/vnf-wan-p4/Dockerfile` a partir de `p4lang/behavioral-model` (o de `p4lang/p4c`, que trae también BMv2), con `iproute2`, `iputils-ping`, `tcpdump`, `ethtool` y `net-tools`, el JSON compilado en `/p4/sdedge.json` y el `README.txt`. Se publica en vuestra cuenta de Docker Hub (lo piden las diapositivas).
 
@@ -138,7 +138,7 @@ Un programa P4 (arquitectura v1model) cuyas tablas permitan las mismas decisione
 <a id="us-23"></a>
 ### US-23 · KNF wan con BMv2 desplegada con Terraform
 
-**Estado:** Pendiente · **Horas:** 4 · **Depende de:** US-11, US-16 · **Bloquea a:** US-24
+**Estado:** Hecho · **Horas:** 4 · **Depende de:** US-11, US-16 · **Bloquea a:** US-24
 
 Partir del `vnf-wan.tf` de la P3.2 (`vnf-wan.tf.openflow_sw`) y quitar OVS, `brwan` y Ryu.
 - Imagen `<cuenta>/vnf-wan-p4`.
@@ -159,7 +159,7 @@ Partir del `vnf-wan.tf` de la P3.2 (`vnf-wan.tf.openflow_sw`) y quitar OVS, `brw
 <a id="us-24"></a>
 ### US-24 · Controlador P4 y política SD-WAN
 
-**Estado:** Pendiente · **Horas:** 5 · **Depende de:** US-23 · **Bloquea a:** US-30, US-31
+**Estado:** Hecho · **Horas:** 5 · **Depende de:** US-23 · **Bloquea a:** US-30, US-31
 
 Como operadora del servicio, quiero un controlador que rellene las tablas P4 de la `wan` de cada sede para que los PCs vayan por el túnel VXLAN de Internet y los teléfonos y voip-gw por MPLS (D-006).
 
@@ -184,7 +184,7 @@ Como operadora del servicio, quiero un controlador que rellene las tablas P4 de 
 <a id="us-30"></a>
 ### US-30 · Arranque y parada con un solo script
 
-**Estado:** Pendiente · **Horas:** 4 · **Depende de:** US-13, US-21, US-24 · **Bloquea a:** US-33
+**Estado:** Hecho · **Horas:** 4 · **Depende de:** US-13, US-21, US-24 · **Bloquea a:** US-33
 
 En el oral se pide arrancar el escenario desde cero (sección 6.5 de la guía).
 
