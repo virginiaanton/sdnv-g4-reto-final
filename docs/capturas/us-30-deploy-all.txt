@@ -1,0 +1,1711 @@
+
+==== 0/5 Comprobaciones previas
+Todo listo para arrancar
+
+==== 1/5 Sedes remotas y voip-gw (VNX)
+localuser:root being added to access control list
+
+------------------------------------------------------------------------------------------
+Virtual Networks over LinuX (VNX) -- http://www.dit.upm.es/vnx - vnx@dit.upm.es
+Version: 2.0b.6848 (built on 08/09/2025_08:57)
+------------------------------------------------------------------------------------------
+  OS=Ubuntu 22.04.5 LTS
+  VNX executed as root
+  xhost +SI:localuser:root executed 
+  CONF file: /etc/vnx.conf
+  IPv6 enabled: yes
+  TMP dir=/tmp
+  VNX dir=/root/.vnx
+  INPUT file: /home/upm/shared/sdnv-final/sdnv-g4-reto/vnx/sdedge_nfv_sedes.xml
+  CFG file: /home/upm/shared/sdnv-final/sdnv-g4-reto/vnx//sdedge_nfv_sedes.cvnx
+------------------------------------------------------------------------------------------
+Defining virtual machine 'h1' of type 'lxc'...
+...OK
+Defining virtual machine 't1' of type 'lxc'...
+...OK
+Defining virtual machine 'h2' of type 'lxc'...
+...OK
+Defining virtual machine 't2' of type 'lxc'...
+...OK
+Defining virtual machine 'r1' of type 'lxc'...
+...OK
+Defining virtual machine 'r2' of type 'lxc'...
+...OK
+Defining virtual machine 'voip-gw' of type 'lxc'...
+...OK
+Defining virtual machine 'bcg1' of type 'lxc'...
+...OK
+Defining virtual machine 'bcg2' of type 'lxc'...
+...OK
+Starting virtual machine 'h1' of type 'lxc'...
+....OK
+Starting virtual machine 't1' of type 'lxc'...
+....OK
+Starting virtual machine 'h2' of type 'lxc'...
+....OK
+Starting virtual machine 't2' of type 'lxc'...
+....OK
+Starting virtual machine 'r1' of type 'lxc'...
+....OK
+Starting virtual machine 'r2' of type 'lxc'...
+....OK
+Starting virtual machine 'voip-gw' of type 'lxc'...
+....OK
+Starting virtual machine 'bcg1' of type 'lxc'...
+....OK
+Starting virtual machine 'bcg2' of type 'lxc'...
+....OK
+Calling execute_cmd for vm 'h1' with seq 'on_boot'...
+...execute_cmd for vm 'h1' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 't1' with seq 'on_boot'...
+...execute_cmd for vm 't1' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 'h2' with seq 'on_boot'...
+...execute_cmd for vm 'h2' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 't2' with seq 'on_boot'...
+...execute_cmd for vm 't2' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 'r1' with seq 'on_boot'...
+...execute_cmd for vm 'r1' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 'r2' with seq 'on_boot'...
+...execute_cmd for vm 'r2' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 'bcg1' with seq 'on_boot'...
+...execute_cmd for vm 'bcg1' with seq 'on_boot' returns OK
+Calling execute_cmd for vm 'bcg2' with seq 'on_boot'...
+...execute_cmd for vm 'bcg2' with seq 'on_boot' returns OK
+
+------------------------------------------------------------------------------------------
+ Scenario "sdedge_nfv_sedes" started
+
+ VM_NAME     | TYPE                | CONSOLE ACCESS COMMAND
+-----------------------------------------------------------------------------------------
+ h1          | lxc                 | con0:  'lxc-console -n h1'
+             |                     | con1:  'lxc-console -n h1'
+-----------------------------------------------------------------------------------------
+ t1          | lxc                 | con0:  'lxc-console -n t1'
+             |                     | con1:  'lxc-console -n t1'
+-----------------------------------------------------------------------------------------
+ h2          | lxc                 | con0:  'lxc-console -n h2'
+             |                     | con1:  'lxc-console -n h2'
+-----------------------------------------------------------------------------------------
+ t2          | lxc                 | con0:  'lxc-console -n t2'
+             |                     | con1:  'lxc-console -n t2'
+-----------------------------------------------------------------------------------------
+ r1          | lxc                 | con0:  'lxc-console -n r1'
+             |                     | con1:  'lxc-console -n r1'
+-----------------------------------------------------------------------------------------
+ r2          | lxc                 | con0:  'lxc-console -n r2'
+             |                     | con1:  'lxc-console -n r2'
+-----------------------------------------------------------------------------------------
+ voip-gw     | lxc                 | con0:  'lxc-console -n voip-gw'
+             |                     | con1:  'lxc-console -n voip-gw'
+-----------------------------------------------------------------------------------------
+ bcg1        | lxc                 | con0:  'lxc-console -n bcg1'
+             |                     | con1:  'lxc-console -n bcg1'
+-----------------------------------------------------------------------------------------
+ bcg2        | lxc                 | con0:  'lxc-console -n bcg2'
+             |                     | con1:  'lxc-console -n bcg2'
+-----------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+Total time elapsed: 45 seconds
+------------------------------------------------------------------------------------------
+
+==== 2/5 Internet (Containerlab) y configuración de isp1 e isp2 por gNMI
+Deploying containerlab Internet scenario...
+08:30:02 INFO Containerlab started version=0.79.0
+08:30:02 INFO Parsing & checking topology file=sdedge-nfv-internet.yaml
+08:30:02 INFO Creating docker network name=clab IPv4 subnet=172.20.20.0/24 IPv6 subnet=3fff:172:20:20::/64 MTU=0
+08:30:03 INFO Creating lab directory path=/tmp/.clab/clab-sdedge-nfv-internet
+08:30:03 INFO Creating container name=isp2
+08:30:03 INFO Creating container name=isp1
+08:30:03 INFO Creating container name=s1
+08:30:05 INFO Created link: isp1:e1-1 ▪┄┄▪ ExtNet1:ExtNet1-eth2
+08:30:05 INFO Created link: isp1:e1-2 ▪┄┄▪ Internet:Internet-eth1
+08:30:06 INFO Created link: isp2:e1-1 ▪┄┄▪ ExtNet2:ExtNet2-eth2
+08:30:06 INFO Created link: Internet:Internet-eth3 ▪┄┄▪ s1:eth1
+08:30:06 INFO Created link: isp1:e1-3 ▪┄┄▪ host:isp1_e1-1
+08:30:06 INFO Running postdeploy actions kind=nokia_srlinux node=isp1
+08:30:06 INFO Created link: isp2:e1-2 ▪┄┄▪ Internet:Internet-eth2
+08:30:06 INFO Created link: isp2:e1-3 ▪┄┄▪ host:isp2_e1-1
+08:30:06 INFO Running postdeploy actions kind=nokia_srlinux node=isp2
+08:31:03 INFO Adding host entries path=/etc/hosts
+08:31:03 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-sdedge-nfv-internet.conf
+08:31:03 INFO containerlab version
+  🎉=
+  │ A newer containerlab version (0.83.0) is available!
+  │ Release notes: https://containerlab.dev/rn/0.83/
+  │ Run 'clab version upgrade' or see https://containerlab.dev/install/ for other installation options.
+[1m╭[0m[1m───────────────────────────────[0m[1m┬[0m[1m───────────────────────────────[0m[1m┬[0m[1m───────────[0m[1m┬[0m[1m───────────────────[0m[1m╮[0m
+[1m│[0m[1m              Name             [0m[1m│[0m[1m           Kind/Image          [0m[1m│[0m[1m   State   [0m[1m│[0m[1m   IPv4/6 Address  [0m[1m│[0m
+[1m├[0m[1m───────────────────────────────[0m[1m┼[0m[1m───────────────────────────────[0m[1m┼[0m[1m───────────[0m[1m┼[0m[1m───────────────────[0m[1m┤[0m
+│ clab-sdedge-nfv-internet-isp1 │ nokia_srlinux                 │ running   │ 172.20.20.2       │
+│                               │ ghcr.io/nokia/srlinux:latest  │           │ 3fff:172:20:20::2 │
+├───────────────────────────────┼───────────────────────────────┼───────────┼───────────────────┤
+│ clab-sdedge-nfv-internet-isp2 │ nokia_srlinux                 │ running   │ 172.20.20.4       │
+│                               │ ghcr.io/nokia/srlinux:latest  │           │ 3fff:172:20:20::4 │
+├───────────────────────────────┼───────────────────────────────┼───────────┼───────────────────┤
+│ clab-sdedge-nfv-internet-s1   │ linux                         │ running   │ 172.20.20.3       │
+│                               │ wbitt/network-multitool:extra │ (healthy) │ 3fff:172:20:20::3 │
+╰───────────────────────────────┴───────────────────────────────┴───────────┴───────────────────╯
+Done!
+
+
+Esperando a que gNMI responda en clab-sdedge-nfv-internet-isp1:57400...
+Esperando a que gNMI responda en clab-sdedge-nfv-internet-isp2:57400...
+Configuring isp1 via gNMI...
+{
+  "source": "clab-sdedge-nfv-internet-isp1:57400",
+  "timestamp": 1797319864647021047,
+  "time": "2026-12-15T08:31:04.647021047+01:00",
+  "results": [
+    {
+      "operation": "UPDATE",
+      "path": "interface[name=ethernet-1/1]"
+    },
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/interface[name=ethernet-1/1.0]"
+    }
+  ]
+}
+{
+  "source": "clab-sdedge-nfv-internet-isp1:57400",
+  "timestamp": 1797319864853576227,
+  "time": "2026-12-15T08:31:04.853576227+01:00",
+  "results": [
+    {
+      "operation": "UPDATE",
+      "path": "interface[name=ethernet-1/2]"
+    },
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/interface[name=ethernet-1/2.0]"
+    }
+  ]
+}
+{
+  "source": "clab-sdedge-nfv-internet-isp1:57400",
+  "timestamp": 1797319865007949642,
+  "time": "2026-12-15T08:31:05.007949642+01:00",
+  "results": [
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/next-hop-groups/group[name=hacia-isp2]"
+    },
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/static-routes/route[prefix=10.100.2.0/24]"
+    }
+  ]
+}
+Configuring isp2 via gNMI...
+{
+  "source": "clab-sdedge-nfv-internet-isp2:57400",
+  "timestamp": 1797319865164840750,
+  "time": "2026-12-15T08:31:05.16484075+01:00",
+  "results": [
+    {
+      "operation": "UPDATE",
+      "path": "interface[name=ethernet-1/1]"
+    },
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/interface[name=ethernet-1/1.0]"
+    }
+  ]
+}
+{
+  "source": "clab-sdedge-nfv-internet-isp2:57400",
+  "timestamp": 1797319865318868112,
+  "time": "2026-12-15T08:31:05.318868112+01:00",
+  "results": [
+    {
+      "operation": "UPDATE",
+      "path": "interface[name=ethernet-1/2]"
+    },
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/interface[name=ethernet-1/2.0]"
+    }
+  ]
+}
+{
+  "source": "clab-sdedge-nfv-internet-isp2:57400",
+  "timestamp": 1797319865684505120,
+  "time": "2026-12-15T08:31:05.68450512+01:00",
+  "results": [
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/next-hop-groups/group[name=hacia-isp1]"
+    },
+    {
+      "operation": "UPDATE",
+      "path": "network-instance[name=default]/static-routes/route[prefix=10.100.1.0/24]"
+    }
+  ]
+}
+Done!
+
+
+Configuring client "s1" container...
+Done!
+
+
+Configuring NAT for isp1 router...
+Adding NAT rules (int_if=isp1_e1-1, ext_if=eth0)
+# Warning: iptables-legacy tables present, use iptables-legacy-save to see them
+  Rule #1 already configured
+# Warning: iptables-legacy tables present, use iptables-legacy-save to see them
+  Rule #2 already configured
+# Warning: iptables-legacy tables present, use iptables-legacy-save to see them
+  Rule #3 already configured
+Done!
+
+
+Configuring NAT for isp2 router...
+Adding NAT rules (int_if=isp2_e1-1, ext_if=eth0)
+# Warning: iptables-legacy tables present, use iptables-legacy-save to see them
+  Rule #1 already configured
+# Warning: iptables-legacy tables present, use iptables-legacy-save to see them
+  Rule #2 already configured
+# Warning: iptables-legacy tables present, use iptables-legacy-save to see them
+  Rule #3 already configured
+Done!
+
+
+Opening consoles...
+--
+-- Starting console of container clab-sdedge-nfv-internet-s1
+--
+-- Starting console of container clab-sdedge-nfv-internet-isp1
+--
+-- Starting console of container clab-sdedge-nfv-internet-isp2
+
+Done!
+
+
+All done!
+isp1 e isp2 configurados
+
+==== 3/5 Telemetría (gNMIc, Kafka y Prometheus), fuera de ~/shared por la Nota 8
+time="2026-12-15T08:31:08+01:00" level=warning msg="/home/upm/telemetria/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container consul Creating 
+ Container zookeeper Creating 
+ Container prometheus Creating 
+ Container prometheus Created 
+ Container consul Created 
+ Container zookeeper Created 
+ Container kafka Creating 
+ Container kafka Created 
+ Container gnmic Creating 
+ Container gnmic Created 
+ Container prometheus Starting 
+ Container zookeeper Starting 
+ Container consul Starting 
+ Container prometheus Started 
+ Container zookeeper Started 
+ Container kafka Starting 
+ Container kafka Started 
+ Container consul Started 
+ Container gnmic Starting 
+ Container gnmic Started 
+Esperando a que Kafka esté listo...
+Kafka listo y gNMIc reiniciado
+
+==== 4/5 KNF access, cpe y wan con Terraform (incluye QoS de G4 y tablas P4)
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # kubernetes_pod_v1.vnf_access["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_pod_v1" "vnf_access" {
+      [32m+[0m[0m id = (known after apply)
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m annotations      = {
+              [32m+[0m[0m "k8s.v1.cni.cncf.io/networks" = jsonencode(
+                    [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m interface = "net1"
+                          [32m+[0m[0m name      = "accessnet1"
+                        },
+                    ]
+                )
+            }
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "k8s-app" = "vnf-access-site1"
+            }
+          [32m+[0m[0m name             = "vnf-access-site1"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m automount_service_account_token  = true
+          [32m+[0m[0m dns_policy                       = "ClusterFirst"
+          [32m+[0m[0m enable_service_links             = true
+          [32m+[0m[0m host_ipc                         = false
+          [32m+[0m[0m host_network                     = false
+          [32m+[0m[0m host_pid                         = false
+          [32m+[0m[0m hostname                         = (known after apply)
+          [32m+[0m[0m node_name                        = (known after apply)
+          [32m+[0m[0m restart_policy                   = "Always"
+          [32m+[0m[0m scheduler_name                   = (known after apply)
+          [32m+[0m[0m service_account_name             = (known after apply)
+          [32m+[0m[0m share_process_namespace          = false
+          [32m+[0m[0m termination_grace_period_seconds = 30
+
+          [32m+[0m[0m container {
+              [32m+[0m[0m command                    = [
+                  [32m+[0m[0m "/bin/sh",
+                  [32m+[0m[0m "-c",
+                  [32m+[0m[0m <<-EOT
+                        set -e -x
+                        /usr/share/openvswitch/scripts/ovs-ctl start
+                        while [ ! -e /var/run/openvswitch/db.sock ]; do
+                          echo '...Esperando OVS...'
+                          sleep 1
+                        done
+                        
+                        # Ryu local (D-001)
+                        nohup ryu-manager ryu.app.rest_qos ryu.app.qos_simple_switch_13 \
+                          ryu.app.rest_conf_switch > /var/log/ryu.log 2>&1 &
+                        until curl -s http://127.0.0.1:8080/v1.0/conf/switches > /dev/null; do
+                          echo '...Esperando a Ryu...'
+                          sleep 1
+                        done
+                        
+                        while true; do
+                          CPE_IP=$(getent hosts vnf-cpe-site1-pod | awk '{ print $1 }')
+                          if [ ! -z "$CPE_IP" ]; then break; fi
+                          echo "...Esperando IP de vnf-cpe..."
+                          sleep 2
+                        done
+                        
+                        SELF_IP=$(hostname -i)
+                        echo "IP local (access): $SELF_IP"
+                        echo "IP remota (cpe): $CPE_IP"
+                        
+                        ip link del vxlan2 2>/dev/null || true
+                        ip link del axscpe 2>/dev/null || true
+                        
+                        ovs-vsctl add-br brint
+                        # brint controlado por Ryu (OpenFlow 1.3)
+                        ovs-vsctl set bridge brint protocols=OpenFlow13
+                        ovs-vsctl set bridge brint other-config:datapath-id=0000000000000010
+                        ovs-vsctl set-fail-mode brint secure
+                        ovs-vsctl set-controller brint tcp:127.0.0.1:6633
+                        # OVSDB para las colas de QoS
+                        ovs-vsctl set-manager ptcp:6632
+                        ip link set brint up
+                        ifconfig net1 10.255.0.1/24
+                        
+                        # VXLAN al cliente
+                        ip link add vxlan2 type vxlan id 2 remote 10.255.0.2 dstport 8742 dev net1
+                        
+                        # VXLAN al kNF:cpe
+                        ip link add axscpe type vxlan id 4 remote $CPE_IP dstport 8742 dev eth0
+                        
+                        ovs-vsctl add-port brint vxlan2
+                        ovs-vsctl add-port brint axscpe
+                        ip link set vxlan2 up
+                        ip link set axscpe up
+                        
+                        #########################################
+                        ###############  BRWAN  #################
+                        #########################################
+                        # Esperar IP del vnf-wan con backoff exponencial limitado
+                        SLEEP_TIME=2
+                        MAX_SLEEP=16
+                        
+                        while true; do
+                          WAN_IP=$(getent hosts vnf-wan-site1-pod | awk '{print $1}')
+                          if [ ! -z "$WAN_IP" ]; then
+                            break
+                          fi
+                          echo "...Esperando IP de vnf-wan-site1... durmiendo $SLEEP_TIME segundos"
+                          sleep $SLEEP_TIME
+                          # Duplicar tiempo de espera, pero no exceder MAX_SLEEP
+                          SLEEP_TIME=$(( SLEEP_TIME * 2 ))
+                          if [ $SLEEP_TIME -gt $MAX_SLEEP ]; then
+                            SLEEP_TIME=$MAX_SLEEP
+                          fi
+                        done
+                        
+                        ovs-vsctl add-br brwan
+                        
+                        # VXLAN al cliente
+                        ip link add vxlan1 type vxlan id 1 remote 10.255.0.2 dstport 4789 dev net1
+                        
+                        # VXLAN al kNF:wan
+                        ip link add axswan type vxlan id 3 remote $WAN_IP dstport 4788 dev eth0
+                        
+                        ovs-vsctl add-port brwan vxlan1
+                        ovs-vsctl add-port brwan axswan
+                        
+                        ip link set vxlan1 up
+                        ip link set axswan up
+                        
+                        sleep infinity
+                    EOT,
+                ]
+              [32m+[0m[0m image                      = "virginiaanton/vnf-access-of"
+              [32m+[0m[0m image_pull_policy          = (known after apply)
+              [32m+[0m[0m name                       = "vnf-access"
+              [32m+[0m[0m restart_policy             = (known after apply)
+              [32m+[0m[0m stdin                      = false
+              [32m+[0m[0m stdin_once                 = false
+              [32m+[0m[0m termination_message_path   = "/dev/termination-log"
+              [32m+[0m[0m termination_message_policy = (known after apply)
+              [32m+[0m[0m tty                        = false
+
+              [32m+[0m[0m resources (known after apply)
+
+              [32m+[0m[0m security_context {
+                  [32m+[0m[0m allow_privilege_escalation = true
+                  [32m+[0m[0m privileged                 = true
+                  [32m+[0m[0m read_only_root_filesystem  = false
+
+                  [32m+[0m[0m capabilities {
+                      [32m+[0m[0m add = [
+                          [32m+[0m[0m "NET_ADMIN",
+                          [32m+[0m[0m "SYS_ADMIN",
+                        ]
+                    }
+                }
+            }
+
+          [32m+[0m[0m image_pull_secrets (known after apply)
+
+          [32m+[0m[0m readiness_gate (known after apply)
+        }
+    }
+
+[1m  # kubernetes_pod_v1.vnf_access["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_pod_v1" "vnf_access" {
+      [32m+[0m[0m id = (known after apply)
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m annotations      = {
+              [32m+[0m[0m "k8s.v1.cni.cncf.io/networks" = jsonencode(
+                    [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m interface = "net2"
+                          [32m+[0m[0m name      = "accessnet2"
+                        },
+                    ]
+                )
+            }
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "k8s-app" = "vnf-access-site2"
+            }
+          [32m+[0m[0m name             = "vnf-access-site2"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m automount_service_account_token  = true
+          [32m+[0m[0m dns_policy                       = "ClusterFirst"
+          [32m+[0m[0m enable_service_links             = true
+          [32m+[0m[0m host_ipc                         = false
+          [32m+[0m[0m host_network                     = false
+          [32m+[0m[0m host_pid                         = false
+          [32m+[0m[0m hostname                         = (known after apply)
+          [32m+[0m[0m node_name                        = (known after apply)
+          [32m+[0m[0m restart_policy                   = "Always"
+          [32m+[0m[0m scheduler_name                   = (known after apply)
+          [32m+[0m[0m service_account_name             = (known after apply)
+          [32m+[0m[0m share_process_namespace          = false
+          [32m+[0m[0m termination_grace_period_seconds = 30
+
+          [32m+[0m[0m container {
+              [32m+[0m[0m command                    = [
+                  [32m+[0m[0m "/bin/sh",
+                  [32m+[0m[0m "-c",
+                  [32m+[0m[0m <<-EOT
+                        set -e -x
+                        /usr/share/openvswitch/scripts/ovs-ctl start
+                        while [ ! -e /var/run/openvswitch/db.sock ]; do
+                          echo '...Esperando OVS...'
+                          sleep 1
+                        done
+                        
+                        # Ryu local (D-001)
+                        nohup ryu-manager ryu.app.rest_qos ryu.app.qos_simple_switch_13 \
+                          ryu.app.rest_conf_switch > /var/log/ryu.log 2>&1 &
+                        until curl -s http://127.0.0.1:8080/v1.0/conf/switches > /dev/null; do
+                          echo '...Esperando a Ryu...'
+                          sleep 1
+                        done
+                        
+                        while true; do
+                          CPE_IP=$(getent hosts vnf-cpe-site2-pod | awk '{ print $1 }')
+                          if [ ! -z "$CPE_IP" ]; then break; fi
+                          echo "...Esperando IP de vnf-cpe..."
+                          sleep 2
+                        done
+                        
+                        SELF_IP=$(hostname -i)
+                        echo "IP local (access): $SELF_IP"
+                        echo "IP remota (cpe): $CPE_IP"
+                        
+                        ip link del vxlan2 2>/dev/null || true
+                        ip link del axscpe 2>/dev/null || true
+                        
+                        ovs-vsctl add-br brint
+                        # brint controlado por Ryu (OpenFlow 1.3)
+                        ovs-vsctl set bridge brint protocols=OpenFlow13
+                        ovs-vsctl set bridge brint other-config:datapath-id=0000000000000010
+                        ovs-vsctl set-fail-mode brint secure
+                        ovs-vsctl set-controller brint tcp:127.0.0.1:6633
+                        # OVSDB para las colas de QoS
+                        ovs-vsctl set-manager ptcp:6632
+                        ip link set brint up
+                        ifconfig net2 10.255.0.1/24
+                        
+                        # VXLAN al cliente
+                        ip link add vxlan2 type vxlan id 2 remote 10.255.0.2 dstport 8742 dev net2
+                        
+                        # VXLAN al kNF:cpe
+                        ip link add axscpe type vxlan id 4 remote $CPE_IP dstport 8742 dev eth0
+                        
+                        ovs-vsctl add-port brint vxlan2
+                        ovs-vsctl add-port brint axscpe
+                        ip link set vxlan2 up
+                        ip link set axscpe up
+                        
+                        #########################################
+                        ###############  BRWAN  #################
+                        #########################################
+                        # Esperar IP del vnf-wan con backoff exponencial limitado
+                        SLEEP_TIME=2
+                        MAX_SLEEP=16
+                        
+                        while true; do
+                          WAN_IP=$(getent hosts vnf-wan-site2-pod | awk '{print $1}')
+                          if [ ! -z "$WAN_IP" ]; then
+                            break
+                          fi
+                          echo "...Esperando IP de vnf-wan-site2... durmiendo $SLEEP_TIME segundos"
+                          sleep $SLEEP_TIME
+                          # Duplicar tiempo de espera, pero no exceder MAX_SLEEP
+                          SLEEP_TIME=$(( SLEEP_TIME * 2 ))
+                          if [ $SLEEP_TIME -gt $MAX_SLEEP ]; then
+                            SLEEP_TIME=$MAX_SLEEP
+                          fi
+                        done
+                        
+                        ovs-vsctl add-br brwan
+                        
+                        # VXLAN al cliente
+                        ip link add vxlan1 type vxlan id 1 remote 10.255.0.2 dstport 4789 dev net2
+                        
+                        # VXLAN al kNF:wan
+                        ip link add axswan type vxlan id 3 remote $WAN_IP dstport 4788 dev eth0
+                        
+                        ovs-vsctl add-port brwan vxlan1
+                        ovs-vsctl add-port brwan axswan
+                        
+                        ip link set vxlan1 up
+                        ip link set axswan up
+                        
+                        sleep infinity
+                    EOT,
+                ]
+              [32m+[0m[0m image                      = "virginiaanton/vnf-access-of"
+              [32m+[0m[0m image_pull_policy          = (known after apply)
+              [32m+[0m[0m name                       = "vnf-access"
+              [32m+[0m[0m restart_policy             = (known after apply)
+              [32m+[0m[0m stdin                      = false
+              [32m+[0m[0m stdin_once                 = false
+              [32m+[0m[0m termination_message_path   = "/dev/termination-log"
+              [32m+[0m[0m termination_message_policy = (known after apply)
+              [32m+[0m[0m tty                        = false
+
+              [32m+[0m[0m resources (known after apply)
+
+              [32m+[0m[0m security_context {
+                  [32m+[0m[0m allow_privilege_escalation = true
+                  [32m+[0m[0m privileged                 = true
+                  [32m+[0m[0m read_only_root_filesystem  = false
+
+                  [32m+[0m[0m capabilities {
+                      [32m+[0m[0m add = [
+                          [32m+[0m[0m "NET_ADMIN",
+                          [32m+[0m[0m "SYS_ADMIN",
+                        ]
+                    }
+                }
+            }
+
+          [32m+[0m[0m image_pull_secrets (known after apply)
+
+          [32m+[0m[0m readiness_gate (known after apply)
+        }
+    }
+
+[1m  # kubernetes_pod_v1.vnf_cpe["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_pod_v1" "vnf_cpe" {
+      [32m+[0m[0m id = (known after apply)
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m annotations      = {
+              [32m+[0m[0m "k8s.v1.cni.cncf.io/networks" = jsonencode(
+                    [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m interface = "net1"
+                          [32m+[0m[0m name      = "extnet1"
+                        },
+                    ]
+                )
+            }
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "k8s-app" = "vnf-cpe-site1"
+            }
+          [32m+[0m[0m name             = "vnf-cpe-site1"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m automount_service_account_token  = true
+          [32m+[0m[0m dns_policy                       = "ClusterFirst"
+          [32m+[0m[0m enable_service_links             = true
+          [32m+[0m[0m host_ipc                         = false
+          [32m+[0m[0m host_network                     = false
+          [32m+[0m[0m host_pid                         = false
+          [32m+[0m[0m hostname                         = (known after apply)
+          [32m+[0m[0m node_name                        = (known after apply)
+          [32m+[0m[0m restart_policy                   = "Always"
+          [32m+[0m[0m scheduler_name                   = (known after apply)
+          [32m+[0m[0m service_account_name             = (known after apply)
+          [32m+[0m[0m share_process_namespace          = false
+          [32m+[0m[0m termination_grace_period_seconds = 30
+
+          [32m+[0m[0m container {
+              [32m+[0m[0m command                    = [
+                  [32m+[0m[0m "/bin/sh",
+                  [32m+[0m[0m "-c",
+                  [32m+[0m[0m <<-EOT
+                        set -e -x
+                        /usr/share/openvswitch/scripts/ovs-ctl start
+                        while [ ! -e /var/run/openvswitch/db.sock ]; do echo '...Esperando OVS…'; sleep 1; done
+                        
+                        ################################ Ryu local (D-001)
+                        nohup ryu-manager ryu.app.rest_qos ryu.app.qos_simple_switch_13 \
+                          ryu.app.rest_conf_switch > /var/log/ryu.log 2>&1 &
+                        until curl -s http://127.0.0.1:8080/v1.0/conf/switches > /dev/null; do
+                          echo '...Esperando a Ryu...'; sleep 1
+                        done
+                        
+                        ################################ [1] Resolver ACCESS
+                        while true; do
+                          ACCESS_IP=$(getent hosts vnf-access-site1-pod | awk '{print $1}')
+                          [ -n "$ACCESS_IP" ] && break
+                          echo '...Esperando IP de vnf-access…'; sleep 2
+                        done
+                        echo "CPE $(hostname -i) → access $ACCESS_IP"
+                        
+                        ################################ BRINT  (access ↔ cpe)
+                        # 1. Crear bridge OVS dentro del contenedor CPE
+                        ovs-vsctl add-br brint
+                        
+                        # 1b. brint controlado por Ryu (OpenFlow 1.3)
+                        ovs-vsctl set bridge brint protocols=OpenFlow13
+                        ovs-vsctl set bridge brint other-config:datapath-id=0000000000000020
+                        ovs-vsctl set-fail-mode brint secure
+                        ovs-vsctl set-controller brint tcp:127.0.0.1:6633
+                        ovs-vsctl set-manager ptcp:6632
+                        
+                        # 2. Asignar IP interna al bridge (LAN cliente)
+                        ifconfig brint 192.168.255.254/24
+                        
+                        # 3. Crear túnel VXLAN ID 4 hacia KNF:Access
+                        ip link add axscpe type vxlan id 4 remote $ACCESS_IP dstport 8742 dev eth0 || true
+                        ovs-vsctl add-port brint axscpe
+                        ifconfig axscpe up
+                        
+                        # 4. Ajustar MTU para evitar fragmentación VXLAN
+                        ifconfig brint mtu 1400
+                        
+                        # 5. Asignar IP pública al vCPE (interfaz netX)
+                        ifconfig net1 10.100.1.1/24
+                        
+                        # 6. Rutas para poder alcanzar primero al Pod Access
+                        ip route add $ACCESS_IP/32 via 169.254.1.1
+                        
+                        # 7. Ahora modificamos la ruta por defecto
+                        ip route del 0.0.0.0/0 via 169.254.1.1
+                        ip route add 0.0.0.0/0 via 10.100.1.254
+                        
+                        # 8. Ruta hacia la subred privada del cliente
+                        ip route add 10.20.1.0/24 via 192.168.255.253
+                        
+                        ################################  Interfaz pública + NAT
+                        /vnx_config_nat brint net1
+                        
+                        ################################ [4] BRWAN   (cpe ↔ wan)
+                        # Esperar IP del vnf-wan con backoff exponencial limitado
+                        SLEEP_TIME=2
+                        MAX_SLEEP=16
+                        
+                        while true; do
+                          WAN_IP=$(getent hosts vnf-wan-site1-pod | awk '{print $1}')
+                          if [ ! -z "$WAN_IP" ]; then
+                            break
+                          fi
+                          echo "...Esperando IP de vnf-wan-site1... durmiendo $SLEEP_TIME segundos"
+                          sleep $SLEEP_TIME
+                          # Duplicar tiempo de espera, pero no exceder MAX_SLEEP
+                          SLEEP_TIME=$(( SLEEP_TIME * 2 ))
+                          if [ $SLEEP_TIME -gt $MAX_SLEEP ]; then
+                            SLEEP_TIME=$MAX_SLEEP
+                          fi
+                        done
+                        # WAN_IP ya está resuelto. Sólo queda crear el bridge y túneles.
+                        ip route add $WAN_IP/32 via 169.254.1.1
+                        ovs-vsctl add-br brwan
+                        ifconfig brwan mtu 1400
+                        ifconfig brwan up
+                        
+                        # 1. Crear túnel VXLAN ID 5 hacia vnf:wan
+                        ip link add cpewan type vxlan id 5 remote $WAN_IP dstport 8741 dev eth0
+                        ovs-vsctl add-port brwan cpewan
+                        ifconfig cpewan up
+                        
+                        # VXLAN entre sites (sr1 ↔ sr2)
+                        ip link add sr1sr2 type vxlan id 12 remote 10.100.2.1 dstport 8742 dev net1
+                        ovs-vsctl add-port brwan sr1sr2
+                        ifconfig sr1sr2 up
+                        
+                        sleep infinity
+                    EOT,
+                ]
+              [32m+[0m[0m image                      = "virginiaanton/vnf-cpe-of"
+              [32m+[0m[0m image_pull_policy          = (known after apply)
+              [32m+[0m[0m name                       = "vnf-cpe"
+              [32m+[0m[0m restart_policy             = (known after apply)
+              [32m+[0m[0m stdin                      = false
+              [32m+[0m[0m stdin_once                 = false
+              [32m+[0m[0m termination_message_path   = "/dev/termination-log"
+              [32m+[0m[0m termination_message_policy = (known after apply)
+              [32m+[0m[0m tty                        = false
+
+              [32m+[0m[0m resources (known after apply)
+
+              [32m+[0m[0m security_context {
+                  [32m+[0m[0m allow_privilege_escalation = true
+                  [32m+[0m[0m privileged                 = true
+                  [32m+[0m[0m read_only_root_filesystem  = false
+
+                  [32m+[0m[0m capabilities {
+                      [32m+[0m[0m add = [
+                          [32m+[0m[0m "NET_ADMIN",
+                          [32m+[0m[0m "SYS_ADMIN",
+                        ]
+                    }
+                }
+            }
+
+          [32m+[0m[0m image_pull_secrets (known after apply)
+
+          [32m+[0m[0m readiness_gate (known after apply)
+        }
+    }
+
+[1m  # kubernetes_pod_v1.vnf_cpe["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_pod_v1" "vnf_cpe" {
+      [32m+[0m[0m id = (known after apply)
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m annotations      = {
+              [32m+[0m[0m "k8s.v1.cni.cncf.io/networks" = jsonencode(
+                    [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m interface = "net2"
+                          [32m+[0m[0m name      = "extnet2"
+                        },
+                    ]
+                )
+            }
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "k8s-app" = "vnf-cpe-site2"
+            }
+          [32m+[0m[0m name             = "vnf-cpe-site2"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m automount_service_account_token  = true
+          [32m+[0m[0m dns_policy                       = "ClusterFirst"
+          [32m+[0m[0m enable_service_links             = true
+          [32m+[0m[0m host_ipc                         = false
+          [32m+[0m[0m host_network                     = false
+          [32m+[0m[0m host_pid                         = false
+          [32m+[0m[0m hostname                         = (known after apply)
+          [32m+[0m[0m node_name                        = (known after apply)
+          [32m+[0m[0m restart_policy                   = "Always"
+          [32m+[0m[0m scheduler_name                   = (known after apply)
+          [32m+[0m[0m service_account_name             = (known after apply)
+          [32m+[0m[0m share_process_namespace          = false
+          [32m+[0m[0m termination_grace_period_seconds = 30
+
+          [32m+[0m[0m container {
+              [32m+[0m[0m command                    = [
+                  [32m+[0m[0m "/bin/sh",
+                  [32m+[0m[0m "-c",
+                  [32m+[0m[0m <<-EOT
+                        set -e -x
+                        /usr/share/openvswitch/scripts/ovs-ctl start
+                        while [ ! -e /var/run/openvswitch/db.sock ]; do echo '...Esperando OVS…'; sleep 1; done
+                        
+                        ################################ Ryu local (D-001)
+                        nohup ryu-manager ryu.app.rest_qos ryu.app.qos_simple_switch_13 \
+                          ryu.app.rest_conf_switch > /var/log/ryu.log 2>&1 &
+                        until curl -s http://127.0.0.1:8080/v1.0/conf/switches > /dev/null; do
+                          echo '...Esperando a Ryu...'; sleep 1
+                        done
+                        
+                        ################################ [1] Resolver ACCESS
+                        while true; do
+                          ACCESS_IP=$(getent hosts vnf-access-site2-pod | awk '{print $1}')
+                          [ -n "$ACCESS_IP" ] && break
+                          echo '...Esperando IP de vnf-access…'; sleep 2
+                        done
+                        echo "CPE $(hostname -i) → access $ACCESS_IP"
+                        
+                        ################################ BRINT  (access ↔ cpe)
+                        # 1. Crear bridge OVS dentro del contenedor CPE
+                        ovs-vsctl add-br brint
+                        
+                        # 1b. brint controlado por Ryu (OpenFlow 1.3)
+                        ovs-vsctl set bridge brint protocols=OpenFlow13
+                        ovs-vsctl set bridge brint other-config:datapath-id=0000000000000020
+                        ovs-vsctl set-fail-mode brint secure
+                        ovs-vsctl set-controller brint tcp:127.0.0.1:6633
+                        ovs-vsctl set-manager ptcp:6632
+                        
+                        # 2. Asignar IP interna al bridge (LAN cliente)
+                        ifconfig brint 192.168.255.254/24
+                        
+                        # 3. Crear túnel VXLAN ID 4 hacia KNF:Access
+                        ip link add axscpe type vxlan id 4 remote $ACCESS_IP dstport 8742 dev eth0 || true
+                        ovs-vsctl add-port brint axscpe
+                        ifconfig axscpe up
+                        
+                        # 4. Ajustar MTU para evitar fragmentación VXLAN
+                        ifconfig brint mtu 1400
+                        
+                        # 5. Asignar IP pública al vCPE (interfaz netX)
+                        ifconfig net2 10.100.2.1/24
+                        
+                        # 6. Rutas para poder alcanzar primero al Pod Access
+                        ip route add $ACCESS_IP/32 via 169.254.1.1
+                        
+                        # 7. Ahora modificamos la ruta por defecto
+                        ip route del 0.0.0.0/0 via 169.254.1.1
+                        ip route add 0.0.0.0/0 via 10.100.2.254
+                        
+                        # 8. Ruta hacia la subred privada del cliente
+                        ip route add 10.20.2.0/24 via 192.168.255.253
+                        
+                        ################################  Interfaz pública + NAT
+                        /vnx_config_nat brint net2
+                        
+                        ################################ [4] BRWAN   (cpe ↔ wan)
+                        # Esperar IP del vnf-wan con backoff exponencial limitado
+                        SLEEP_TIME=2
+                        MAX_SLEEP=16
+                        
+                        while true; do
+                          WAN_IP=$(getent hosts vnf-wan-site2-pod | awk '{print $1}')
+                          if [ ! -z "$WAN_IP" ]; then
+                            break
+                          fi
+                          echo "...Esperando IP de vnf-wan-site2... durmiendo $SLEEP_TIME segundos"
+                          sleep $SLEEP_TIME
+                          # Duplicar tiempo de espera, pero no exceder MAX_SLEEP
+                          SLEEP_TIME=$(( SLEEP_TIME * 2 ))
+                          if [ $SLEEP_TIME -gt $MAX_SLEEP ]; then
+                            SLEEP_TIME=$MAX_SLEEP
+                          fi
+                        done
+                        # WAN_IP ya está resuelto. Sólo queda crear el bridge y túneles.
+                        ip route add $WAN_IP/32 via 169.254.1.1
+                        ovs-vsctl add-br brwan
+                        ifconfig brwan mtu 1400
+                        ifconfig brwan up
+                        
+                        # 1. Crear túnel VXLAN ID 5 hacia vnf:wan
+                        ip link add cpewan type vxlan id 5 remote $WAN_IP dstport 8741 dev eth0
+                        ovs-vsctl add-port brwan cpewan
+                        ifconfig cpewan up
+                        
+                        # VXLAN entre sites (sr1 ↔ sr2)
+                        ip link add sr1sr2 type vxlan id 12 remote 10.100.1.1 dstport 8742 dev net2
+                        ovs-vsctl add-port brwan sr1sr2
+                        ifconfig sr1sr2 up
+                        
+                        sleep infinity
+                    EOT,
+                ]
+              [32m+[0m[0m image                      = "virginiaanton/vnf-cpe-of"
+              [32m+[0m[0m image_pull_policy          = (known after apply)
+              [32m+[0m[0m name                       = "vnf-cpe"
+              [32m+[0m[0m restart_policy             = (known after apply)
+              [32m+[0m[0m stdin                      = false
+              [32m+[0m[0m stdin_once                 = false
+              [32m+[0m[0m termination_message_path   = "/dev/termination-log"
+              [32m+[0m[0m termination_message_policy = (known after apply)
+              [32m+[0m[0m tty                        = false
+
+              [32m+[0m[0m resources (known after apply)
+
+              [32m+[0m[0m security_context {
+                  [32m+[0m[0m allow_privilege_escalation = true
+                  [32m+[0m[0m privileged                 = true
+                  [32m+[0m[0m read_only_root_filesystem  = false
+
+                  [32m+[0m[0m capabilities {
+                      [32m+[0m[0m add = [
+                          [32m+[0m[0m "NET_ADMIN",
+                          [32m+[0m[0m "SYS_ADMIN",
+                        ]
+                    }
+                }
+            }
+
+          [32m+[0m[0m image_pull_secrets (known after apply)
+
+          [32m+[0m[0m readiness_gate (known after apply)
+        }
+    }
+
+[1m  # kubernetes_pod_v1.vnf_wan["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_pod_v1" "vnf_wan" {
+      [32m+[0m[0m id = (known after apply)
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m annotations      = {
+              [32m+[0m[0m "k8s.v1.cni.cncf.io/networks" = jsonencode(
+                    [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m interface = "net1"
+                          [32m+[0m[0m name      = "mplswan"
+                        },
+                    ]
+                )
+            }
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "k8s-app" = "vnf-wan-site1"
+            }
+          [32m+[0m[0m name             = "vnf-wan-site1"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m automount_service_account_token  = true
+          [32m+[0m[0m dns_policy                       = "ClusterFirst"
+          [32m+[0m[0m enable_service_links             = true
+          [32m+[0m[0m host_ipc                         = false
+          [32m+[0m[0m host_network                     = false
+          [32m+[0m[0m host_pid                         = false
+          [32m+[0m[0m hostname                         = (known after apply)
+          [32m+[0m[0m node_name                        = (known after apply)
+          [32m+[0m[0m restart_policy                   = "Always"
+          [32m+[0m[0m scheduler_name                   = (known after apply)
+          [32m+[0m[0m service_account_name             = (known after apply)
+          [32m+[0m[0m share_process_namespace          = false
+          [32m+[0m[0m termination_grace_period_seconds = 30
+
+          [32m+[0m[0m container {
+              [32m+[0m[0m command                    = [
+                  [32m+[0m[0m "/bin/sh",
+                  [32m+[0m[0m "-c",
+                  [32m+[0m[0m <<-EOT
+                        set -e -x
+                        
+                        # túnel VXLAN 3 hacia access
+                        while true; do
+                          ACCESS_IP=$(getent hosts vnf-access-site1-pod | awk '{print $1}')
+                          if [ -n "$ACCESS_IP" ]; then break; fi
+                          echo "...Esperando IP de vnf-access-site1..."
+                          sleep 2
+                        done
+                        ip link del axswan 2>/dev/null || true
+                        ip link add axswan type vxlan id 3 remote $ACCESS_IP dstport 4788 dev eth0
+                        ip route del $ACCESS_IP via 169.254.1.1 dev eth0 2>/dev/null || true
+                        ip route add $ACCESS_IP via 169.254.1.1 dev eth0
+                        
+                        # túnel VXLAN 5 hacia cpe
+                        while true; do
+                          CPE_IP=$(getent hosts vnf-cpe-site1-pod | awk '{print $1}')
+                          if [ -n "$CPE_IP" ]; then break; fi
+                          echo "...Esperando IP de vnf-cpe-site1..."
+                          sleep 2
+                        done
+                        ip link del cpewan 2>/dev/null || true
+                        ip link add cpewan type vxlan id 5 remote $CPE_IP dstport 8741 dev eth0
+                        
+                        # las tres interfaces arriba y sin offload
+                        for i in axswan net1 cpewan; do
+                          until ip link show $i > /dev/null 2>&1; do echo "...Esperando $i..."; sleep 1; done
+                          ip link set $i up
+                          ethtool -K $i tx off rx off > /dev/null 2>&1 || true
+                        done
+                        
+                        # BMv2 (gRPC si la imagen lo trae); la tabla empieza vacía (lo rellena US-24)
+                        SW=simple_switch
+                        command -v simple_switch_grpc > /dev/null && SW=simple_switch_grpc
+                        exec $SW -i 1@axswan -i 2@net1 -i 3@cpewan --thrift-port 9090 \
+                          --log-file /tmp/bmv2 /p4/sdedge.json
+                    EOT,
+                ]
+              [32m+[0m[0m image                      = "virginiaanton/vnf-wan-p4"
+              [32m+[0m[0m image_pull_policy          = (known after apply)
+              [32m+[0m[0m name                       = "vnf-wan"
+              [32m+[0m[0m restart_policy             = (known after apply)
+              [32m+[0m[0m stdin                      = false
+              [32m+[0m[0m stdin_once                 = false
+              [32m+[0m[0m termination_message_path   = "/dev/termination-log"
+              [32m+[0m[0m termination_message_policy = (known after apply)
+              [32m+[0m[0m tty                        = false
+
+              [32m+[0m[0m resources (known after apply)
+
+              [32m+[0m[0m security_context {
+                  [32m+[0m[0m allow_privilege_escalation = true
+                  [32m+[0m[0m privileged                 = true
+                  [32m+[0m[0m read_only_root_filesystem  = false
+
+                  [32m+[0m[0m capabilities {
+                      [32m+[0m[0m add = [
+                          [32m+[0m[0m "NET_ADMIN",
+                          [32m+[0m[0m "SYS_ADMIN",
+                        ]
+                    }
+                }
+            }
+
+          [32m+[0m[0m image_pull_secrets (known after apply)
+
+          [32m+[0m[0m readiness_gate (known after apply)
+        }
+    }
+
+[1m  # kubernetes_pod_v1.vnf_wan["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_pod_v1" "vnf_wan" {
+      [32m+[0m[0m id = (known after apply)
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m annotations      = {
+              [32m+[0m[0m "k8s.v1.cni.cncf.io/networks" = jsonencode(
+                    [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m interface = "net1"
+                          [32m+[0m[0m name      = "mplswan"
+                        },
+                    ]
+                )
+            }
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "k8s-app" = "vnf-wan-site2"
+            }
+          [32m+[0m[0m name             = "vnf-wan-site2"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m automount_service_account_token  = true
+          [32m+[0m[0m dns_policy                       = "ClusterFirst"
+          [32m+[0m[0m enable_service_links             = true
+          [32m+[0m[0m host_ipc                         = false
+          [32m+[0m[0m host_network                     = false
+          [32m+[0m[0m host_pid                         = false
+          [32m+[0m[0m hostname                         = (known after apply)
+          [32m+[0m[0m node_name                        = (known after apply)
+          [32m+[0m[0m restart_policy                   = "Always"
+          [32m+[0m[0m scheduler_name                   = (known after apply)
+          [32m+[0m[0m service_account_name             = (known after apply)
+          [32m+[0m[0m share_process_namespace          = false
+          [32m+[0m[0m termination_grace_period_seconds = 30
+
+          [32m+[0m[0m container {
+              [32m+[0m[0m command                    = [
+                  [32m+[0m[0m "/bin/sh",
+                  [32m+[0m[0m "-c",
+                  [32m+[0m[0m <<-EOT
+                        set -e -x
+                        
+                        # túnel VXLAN 3 hacia access
+                        while true; do
+                          ACCESS_IP=$(getent hosts vnf-access-site2-pod | awk '{print $1}')
+                          if [ -n "$ACCESS_IP" ]; then break; fi
+                          echo "...Esperando IP de vnf-access-site2..."
+                          sleep 2
+                        done
+                        ip link del axswan 2>/dev/null || true
+                        ip link add axswan type vxlan id 3 remote $ACCESS_IP dstport 4788 dev eth0
+                        ip route del $ACCESS_IP via 169.254.1.1 dev eth0 2>/dev/null || true
+                        ip route add $ACCESS_IP via 169.254.1.1 dev eth0
+                        
+                        # túnel VXLAN 5 hacia cpe
+                        while true; do
+                          CPE_IP=$(getent hosts vnf-cpe-site2-pod | awk '{print $1}')
+                          if [ -n "$CPE_IP" ]; then break; fi
+                          echo "...Esperando IP de vnf-cpe-site2..."
+                          sleep 2
+                        done
+                        ip link del cpewan 2>/dev/null || true
+                        ip link add cpewan type vxlan id 5 remote $CPE_IP dstport 8741 dev eth0
+                        
+                        # las tres interfaces arriba y sin offload
+                        for i in axswan net1 cpewan; do
+                          until ip link show $i > /dev/null 2>&1; do echo "...Esperando $i..."; sleep 1; done
+                          ip link set $i up
+                          ethtool -K $i tx off rx off > /dev/null 2>&1 || true
+                        done
+                        
+                        # BMv2 (gRPC si la imagen lo trae); la tabla empieza vacía (lo rellena US-24)
+                        SW=simple_switch
+                        command -v simple_switch_grpc > /dev/null && SW=simple_switch_grpc
+                        exec $SW -i 1@axswan -i 2@net1 -i 3@cpewan --thrift-port 9090 \
+                          --log-file /tmp/bmv2 /p4/sdedge.json
+                    EOT,
+                ]
+              [32m+[0m[0m image                      = "virginiaanton/vnf-wan-p4"
+              [32m+[0m[0m image_pull_policy          = (known after apply)
+              [32m+[0m[0m name                       = "vnf-wan"
+              [32m+[0m[0m restart_policy             = (known after apply)
+              [32m+[0m[0m stdin                      = false
+              [32m+[0m[0m stdin_once                 = false
+              [32m+[0m[0m termination_message_path   = "/dev/termination-log"
+              [32m+[0m[0m termination_message_policy = (known after apply)
+              [32m+[0m[0m tty                        = false
+
+              [32m+[0m[0m resources (known after apply)
+
+              [32m+[0m[0m security_context {
+                  [32m+[0m[0m allow_privilege_escalation = true
+                  [32m+[0m[0m privileged                 = true
+                  [32m+[0m[0m read_only_root_filesystem  = false
+
+                  [32m+[0m[0m capabilities {
+                      [32m+[0m[0m add = [
+                          [32m+[0m[0m "NET_ADMIN",
+                          [32m+[0m[0m "SYS_ADMIN",
+                        ]
+                    }
+                }
+            }
+
+          [32m+[0m[0m image_pull_secrets (known after apply)
+
+          [32m+[0m[0m readiness_gate (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_access["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_access" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-access-site1-pod"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = "None"
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-access-site1"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "ClusterIP"
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_access["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_access" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-access-site2-pod"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = "None"
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-access-site2"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "ClusterIP"
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_access_ryu["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_access_ryu" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-access-site1-ryu"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = (known after apply)
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-access-site1"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "NodePort"
+
+          [32m+[0m[0m port {
+              [32m+[0m[0m node_port   = 31890
+              [32m+[0m[0m port        = 8080
+              [32m+[0m[0m protocol    = "TCP"
+              [32m+[0m[0m target_port = "8080"
+            }
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_access_ryu["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_access_ryu" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-access-site2-ryu"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = (known after apply)
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-access-site2"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "NodePort"
+
+          [32m+[0m[0m port {
+              [32m+[0m[0m node_port   = 31891
+              [32m+[0m[0m port        = 8080
+              [32m+[0m[0m protocol    = "TCP"
+              [32m+[0m[0m target_port = "8080"
+            }
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_cpe["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_cpe" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-cpe-site1-pod"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = "None"
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-cpe-site1"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "ClusterIP"
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_cpe["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_cpe" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-cpe-site2-pod"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = "None"
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-cpe-site2"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "ClusterIP"
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_cpe_ryu["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_cpe_ryu" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-cpe-site1-ryu"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = (known after apply)
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-cpe-site1"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "NodePort"
+
+          [32m+[0m[0m port {
+              [32m+[0m[0m node_port   = 31892
+              [32m+[0m[0m port        = 8080
+              [32m+[0m[0m protocol    = "TCP"
+              [32m+[0m[0m target_port = "8080"
+            }
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_cpe_ryu["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_cpe_ryu" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-cpe-site2-ryu"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = (known after apply)
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-cpe-site2"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "NodePort"
+
+          [32m+[0m[0m port {
+              [32m+[0m[0m node_port   = 31893
+              [32m+[0m[0m port        = 8080
+              [32m+[0m[0m protocol    = "TCP"
+              [32m+[0m[0m target_port = "8080"
+            }
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_wan_pod["site1"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_wan_pod" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-wan-site1-pod"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = "None"
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-wan-site1"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "ClusterIP"
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # kubernetes_service_v1.vnf_wan_pod["site2"][0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_service_v1" "vnf_wan_pod" {
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m status                 = (known after apply)
+      [32m+[0m[0m wait_for_load_balancer = true
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m name             = "vnf-wan-site2-pod"
+          [32m+[0m[0m namespace        = "rdsv"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+
+      [32m+[0m[0m spec {
+          [32m+[0m[0m allocate_load_balancer_node_ports = true
+          [32m+[0m[0m cluster_ip                        = "None"
+          [32m+[0m[0m cluster_ips                       = (known after apply)
+          [32m+[0m[0m external_traffic_policy           = (known after apply)
+          [32m+[0m[0m health_check_node_port            = (known after apply)
+          [32m+[0m[0m internal_traffic_policy           = (known after apply)
+          [32m+[0m[0m ip_families                       = (known after apply)
+          [32m+[0m[0m ip_family_policy                  = (known after apply)
+          [32m+[0m[0m publish_not_ready_addresses       = false
+          [32m+[0m[0m selector                          = {
+              [32m+[0m[0m "k8s-app" = "vnf-wan-site2"
+            }
+          [32m+[0m[0m session_affinity                  = "None"
+          [32m+[0m[0m type                              = "ClusterIP"
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1m  # null_resource.post_p4[0m will be created
+[0m  [32m+[0m[0m resource "null_resource" "post_p4" {
+      [32m+[0m[0m id       = (known after apply)
+      [32m+[0m[0m triggers = {
+          [32m+[0m[0m "pods"   = (known after apply)
+          [32m+[0m[0m "script" = "e0dca131b6e9c56081eb8cc3472bf3ce683dce7f0a40eb048a5573ae5fe9a448"
+        }
+    }
+
+[1m  # null_resource.post_qos[0m will be created
+[0m  [32m+[0m[0m resource "null_resource" "post_qos" {
+      [32m+[0m[0m id       = (known after apply)
+      [32m+[0m[0m triggers = {
+          [32m+[0m[0m "script" = "ab408eef60edcfbf306275028e6131c2f447c60b13f4f47579a97c184ebe5237"
+        }
+    }
+
+[1mPlan:[0m [0m18 to add, 0 to change, 0 to destroy.
+[0m[1mkubernetes_service_v1.vnf_access["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_cpe_ryu["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access_ryu["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_wan_pod["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_wan_pod["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access["site2"]: Creation complete after 0s [id=rdsv/vnf-access-site2-pod][0m
+[0m[1mkubernetes_service_v1.vnf_wan_pod["site1"]: Creation complete after 0s [id=rdsv/vnf-wan-site1-pod][0m
+[0m[1mkubernetes_service_v1.vnf_wan_pod["site2"]: Creation complete after 0s [id=rdsv/vnf-wan-site2-pod][0m
+[0m[1mkubernetes_service_v1.vnf_cpe_ryu["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access_ryu["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access_ryu["site2"]: Creation complete after 0s [id=rdsv/vnf-access-site2-ryu][0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access["site1"]: Creation complete after 0s [id=rdsv/vnf-access-site1-pod][0m
+[0m[1mkubernetes_service_v1.vnf_cpe["site1"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_cpe_ryu["site1"]: Creation complete after 0s [id=rdsv/vnf-cpe-site1-ryu][0m
+[0m[1mkubernetes_service_v1.vnf_cpe_ryu["site2"]: Creation complete after 0s [id=rdsv/vnf-cpe-site2-ryu][0m
+[0m[1mkubernetes_service_v1.vnf_cpe["site2"]: Creating...[0m[0m
+[0m[1mkubernetes_service_v1.vnf_access_ryu["site1"]: Creation complete after 0s [id=rdsv/vnf-access-site1-ryu][0m
+[0m[1mkubernetes_service_v1.vnf_cpe["site1"]: Creation complete after 0s [id=rdsv/vnf-cpe-site1-pod][0m
+[0m[1mkubernetes_service_v1.vnf_cpe["site2"]: Creation complete after 0s [id=rdsv/vnf-cpe-site2-pod][0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Still creating... [00m30s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Still creating... [00m30s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Still creating... [00m30s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Still creating... [00m30s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Still creating... [00m30s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Still creating... [00m30s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Still creating... [00m40s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Still creating... [00m40s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Still creating... [00m40s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Still creating... [00m40s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Still creating... [00m40s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Still creating... [00m40s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Still creating... [00m50s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Still creating... [00m50s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Still creating... [00m50s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Still creating... [00m50s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Still creating... [00m50s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Still creating... [00m50s elapsed][0m[0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site2"]: Creation complete after 53s [id=rdsv/vnf-wan-site2][0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site1"]: Creation complete after 53s [id=rdsv/vnf-cpe-site1][0m
+[0m[1mkubernetes_pod_v1.vnf_access["site2"]: Creation complete after 53s [id=rdsv/vnf-access-site2][0m
+[0m[1mkubernetes_pod_v1.vnf_cpe["site2"]: Creation complete after 53s [id=rdsv/vnf-cpe-site2][0m
+[0m[1mkubernetes_pod_v1.vnf_access["site1"]: Creation complete after 53s [id=rdsv/vnf-access-site1][0m
+[0m[1mkubernetes_pod_v1.vnf_wan["site1"]: Creation complete after 53s [id=rdsv/vnf-wan-site1][0m
+[0m[1mnull_resource.post_p4: Creating...[0m[0m
+[0m[1mnull_resource.post_qos: Creating...[0m[0m
+[0m[1mnull_resource.post_p4: Provisioning with 'local-exec'...[0m[0m
+[0m[1mnull_resource.post_qos: Provisioning with 'local-exec'...[0m[0m
+[0m[1mnull_resource.post_p4 (local-exec):[0m [0mExecuting: ["/bin/sh" "-c" "bash ./../p4/controller/p4-controller.sh 1 && bash ./../p4/controller/p4-controller.sh 2"]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0mExecuting: ["/bin/sh" "-c" "bash ./../qos/configurar-qos.sh"]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m== Sede 1 (http://localhost:31890)
+[0m[1mnull_resource.post_p4 (local-exec):[0m [0m== Controlador P4: sede 1 (vnf-wan-site1)
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m   colas: [{"switch_id": "0000000000000010", "command_result": {"result": "success", "details": {"0": {"config": {"max-rate": "6500000"}}, "1": {"config": {"min-rate": "2600000"}}}}}]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m   regla UDP 5005: [{"switch_id": "0000000000000010", "command_result": [{"result": "success", "details": "QoS added. : qos_id=1"}]}]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m   regla TCP 5005: [{"switch_id": "0000000000000010", "command_result": [{"result": "success", "details": "QoS added. : qos_id=2"}]}]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m== Sede 2 (http://localhost:31891)
+[0m[1mnull_resource.post_p4 (local-exec):[0m [0m   6 entradas en sdwan_fwd y grupo de broadcast listo
+[0m[1mnull_resource.post_p4 (local-exec):[0m [0m== Controlador P4: sede 2 (vnf-wan-site2)
+[0m[1mnull_resource.post_p4 (local-exec):[0m [0m   6 entradas en sdwan_fwd y grupo de broadcast listo
+[0m[1mnull_resource.post_p4: Creation complete after 4s [id=6272434508777948485][0m
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m   colas: [{"switch_id": "0000000000000010", "command_result": {"result": "success", "details": {"0": {"config": {"max-rate": "6500000"}}, "1": {"config": {"min-rate": "2600000"}}}}}]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m   regla UDP 5005: [{"switch_id": "0000000000000010", "command_result": [{"result": "success", "details": "QoS added. : qos_id=1"}]}]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0m   regla TCP 5005: [{"switch_id": "0000000000000010", "command_result": [{"result": "success", "details": "QoS added. : qos_id=2"}]}]
+[0m[1mnull_resource.post_qos (local-exec):[0m [0mQoS de G4 configurada
+[0m[1mnull_resource.post_qos: Creation complete after 5s [id=306473725568969665][0m
+[0m[1m[32m
+Apply complete! Resources: 18 added, 0 changed, 0 destroyed.[0m
+
+==== 5/5 Resumen
+NAME               READY   STATUS    RESTARTS   AGE   IP            NODE     NOMINATED NODE   READINESS GATES
+vnf-access-site1   1/1     Running   0          57s   10.1.138.57   vnxlab   <none>           <none>
+vnf-access-site2   1/1     Running   0          57s   10.1.138.51   vnxlab   <none>           <none>
+vnf-cpe-site1      1/1     Running   0          57s   10.1.138.58   vnxlab   <none>           <none>
+vnf-cpe-site2      1/1     Running   0          57s   10.1.138.55   vnxlab   <none>           <none>
+vnf-wan-site1      1/1     Running   0          57s   10.1.138.50   vnxlab   <none>           <none>
+vnf-wan-site2      1/1     Running   0          57s   10.1.138.56   vnxlab   <none>           <none>
+
+Prometheus:          http://localhost:9090
+API de Ryu (access): http://localhost:31890 (sede 1)  http://localhost:31891 (sede 2)
+API de Ryu (cpe):    http://localhost:31892 (sede 1)  http://localhost:31893 (sede 2)
+Tiempo total:        3 min
+
+Siguiente paso: scripts/verify.sh

@@ -1,0 +1,52 @@
+== Pods
+  CORRECTO  vnf-access-site1 en Running
+  CORRECTO  vnf-cpe-site1 en Running
+  CORRECTO  vnf-wan-site1 en Running
+  CORRECTO  vnf-access-site2 en Running
+  CORRECTO  vnf-cpe-site2 en Running
+  CORRECTO  vnf-wan-site2 en Running
+== Conectividad
+  CORRECTO  h1 -> h2 (10.20.2.2)
+  CORRECTO  t1 -> t2 (10.20.2.200)
+  CORRECTO  t1 -> voip-gw (10.20.0.254)
+  CORRECTO  h1 -> s1 (10.100.3.3)
+  CORRECTO  h1 -> 8.8.8.8
+  CORRECTO  h2 -> h1 (10.20.1.2)
+  CORRECTO  t2 -> t1 (10.20.1.200)
+  CORRECTO  t2 -> voip-gw (10.20.0.254)
+  CORRECTO  h2 -> s1 (10.100.3.3)
+  CORRECTO  h2 -> 8.8.8.8
+== isp1 e isp2 (gNMI)
+  CORRECTO  isp1 ethernet-1/1 = 10.100.1.254/24
+  CORRECTO  isp1 ethernet-1/2 = 10.100.3.1/24
+  CORRECTO  isp1 ruta a 10.100.2.0/24
+  CORRECTO  isp2 ethernet-1/1 = 10.100.2.254/24
+  CORRECTO  isp2 ethernet-1/2 = 10.100.3.2/24
+  CORRECTO  isp2 ruta a 10.100.1.0/24
+== Telemetría
+  CORRECTO  gNMIc UP en Prometheus
+  CORRECTO  hay mensajes en el topic traffic-stats
+  CORRECTO  hay mensajes en el topic interface-status
+== OpenFlow
+  CORRECTO  brint de access-site1 conectado a Ryu
+  CORRECTO  brint de cpe-site1 conectado a Ryu
+  CORRECTO  brint de access-site2 conectado a Ryu
+  CORRECTO  brint de cpe-site2 conectado a Ryu
+== QoS de G4
+  CORRECTO  sede 1: colas (6,5 Mbps / 2,6 Mbps)
+  CORRECTO  sede 1: reglas al puerto 5005
+  CORRECTO  sede 2: colas (6,5 Mbps / 2,6 Mbps)
+  CORRECTO  sede 2: reglas al puerto 5005
+  CORRECTO  iperf3 sede 1: recibido 6451409 bps (3 a 6,8 Mbps)
+== P4
+  CORRECTO  wan-site1: 6 entradas en sdwan_fwd
+  CORRECTO  wan-site2: 6 entradas en sdwan_fwd
+== Política SD-WAN
+  CORRECTO  t1 -> t2 sale por MPLS (net1 de wan-site1)
+  CORRECTO  t1 -> voip-gw sale por MPLS (net1 de wan-site1)
+  CORRECTO  h1 -> h2 sale por Internet (cpewan de wan-site1)
+  CORRECTO  t2 -> t1 sale por MPLS (net1 de wan-site2)
+  CORRECTO  t2 -> voip-gw sale por MPLS (net1 de wan-site2)
+  CORRECTO  h2 -> h1 sale por Internet (cpewan de wan-site2)
+
+TODO CORRECTO
