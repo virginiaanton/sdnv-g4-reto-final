@@ -2,7 +2,7 @@
 # - https://github.com/openconfig/gnmic/tree/main/examples/deployments/1.single-instance/2.kafka-output/docker-compose
 # - https://github.com/openconfig/gnmic/tree/main/examples/deployments/1.single-instance/4.prometheus-output/docker-compose
 
-version: '3' 
+version: '3'
 
 services:
   gnmic:
@@ -48,14 +48,14 @@ services:
       - "2181"
     logging:
       driver: none
-      
+
   consul-agent:
     image: hashicorp/consul:latest
     container_name: consul
     ports:
       - 8500:8500
       - 8600:8600/udp
-    command: agent -server -ui -node=server-1 -bootstrap-expect=1 -client=0.0.0.0    
+    command: agent -server -ui -node=server-1 -bootstrap-expect=1 -client=0.0.0.0
 
   prometheus:
     image: prom/prometheus:latest
@@ -70,6 +70,35 @@ services:
       - '--log.level=debug'
     ports:
       - 9090:9090
+
+  # US-32 (opcional, D-011): panel de Grafana con el tráfico de isp1 e isp2.
+  # La fuente de datos y el panel se cargan solos desde ./grafana (provisioning).
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - 3000:3000
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      # se puede ver el panel sin iniciar sesión (solo lectura)
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      # página de inicio = nuestro panel
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/reto-g4.json
+    volumes:
+      # su base de datos sobrevive a "docker compose down": así solo la crea
+      # (826 migraciones, mucha CPU) el primer arranque y no en cada despliegue (D-013)
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning/:/etc/grafana/provisioning/
+      - ./grafana/dashboards/:/var/lib/grafana/dashboards/
+    # que nunca se quede con todas las CPU de la VM (D-013)
+    cpus: "1"
+    depends_on:
+      - prometheus
+
+volumes:
+  grafana-data:
 
 networks:
   default:

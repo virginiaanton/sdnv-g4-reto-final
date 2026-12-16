@@ -7,6 +7,17 @@ GNMIC="gnmic -u admin -p NokiaSrl1! --skip-verify -e json_ietf"
 DPID_ACCESS=0000000000000010
 FALLOS=0
 
+# si Kubernetes no responde, las pruebas con kubectl fallarían sin que el
+# escenario esté mal (D-013): se espera hasta 60 s y, si no, no se prueba nada
+for i in $(seq 12); do
+  kubectl get --raw /readyz > /dev/null 2>&1 && break
+  [ $i -eq 12 ] && { echo "AVISO: Kubernetes no responde; espera a que se recupere y repite"; exit 1; }
+  sleep 5
+done
+# para avisar al final si microk8s se reinicia en mitad de las pruebas
+kubelite() { systemctl show -p ActiveEnterTimestampMonotonic --value snap.microk8s.daemon-kubelite; }
+KUBELITE=$(kubelite)
+
 prueba() { # $1 descripción, resto comando
   local desc="$1"; shift
   if "$@" > /dev/null 2>&1; then
@@ -17,6 +28,11 @@ prueba() { # $1 descripción, resto comando
   fi
 }
 ping_desde() { sudo lxc-attach -n "$1" -- ping -c 2 -W 2 "$2"; }
+
+# el ping no basta: el checksum de ICMP siempre va completo, el de TCP y UDP no
+# (D-015). Todos los hosts de VNX tienen un servidor iperf3 en el puerto 5201.
+# Correcto si 2 s de TCP a 1 Mbps llegan al otro lado.
+tcp_desde() { sudo lxc-attach -n "$1" -- timeout 15 iperf3 -c "$2" -b 1M -t 2 < /dev/null; }
 
 # paquetes enviados por una interfaz de la wan de una sede
 tx_wan() { kubectl exec -n $NS vnf-wan-site$1 -- cat /sys/class/net/$2/statistics/tx_packets; }
@@ -52,6 +68,13 @@ for X in 1 2; do
   prueba "t$X -> voip-gw (10.20.0.254)" ping_desde t$X 10.20.0.254
   prueba "h$X -> s1 (10.100.3.3)" ping_desde h$X 10.100.3.3
   prueba "h$X -> 8.8.8.8" ping_desde h$X 8.8.8.8
+done
+
+echo "== TCP entre sedes"
+for X in 1 2; do
+  Y=$((3 - X))
+  prueba "h$X -> h$Y por TCP (Internet)" tcp_desde h$X 10.20.$Y.2
+  prueba "t$X -> t$Y por TCP (MPLS)" tcp_desde t$X 10.20.$Y.200
 done
 
 echo "== isp1 e isp2 (gNMI)"
@@ -92,14 +115,21 @@ for X in 1 2; do
 done
 if [ "$1" != "--sin-iperf" ]; then
   # máximo global: 10 Mbps UDP; se mide en el cpe a mitad de la prueba
-  # (así no cuenta lo que la cola entrega después de que pare el emisor)
-  RXB="kubectl exec -n $NS vnf-cpe-site1 -- cat /sys/class/net/axscpe/statistics/rx_bytes"
+  # (así no cuenta lo que la cola entrega después de que pare el emisor).
+  # Las dos lecturas y la espera de 6 s van dentro del pod, en un solo
+  # kubectl exec: si se cronometra desde fuera, lo que tarda cada kubectl exec
+  # con la VM cargada cambia la ventana y falsea la medida (D-014).
+  # La ventana se abre a los 2 s de un iperf de 20 s: aunque kubectl exec
+  # tarde hasta 12 s en arrancar, los 6 s de medida caen dentro del iperf
+  RXB="cat /sys/class/net/axscpe/statistics/rx_bytes"
   kubectl exec -n $NS vnf-cpe-site1 -- sh -c "pkill iperf3; iperf3 -s -p 5006 -D" > /dev/null 2>&1
   sleep 1
-  sudo lxc-attach -n h1 -- iperf3 -c 192.168.255.254 -p 5006 -u -b 10M -l 1200 -t 15 > /dev/null 2>&1 &
-  sleep 4; T1=$(date +%s%N); B1=$($RXB)
-  sleep 6; T2=$(date +%s%N); B2=$($RXB); wait
-  RX=$(( (B2 - B1) * 8 * 1000000000 / (T2 - T1) ))
+  sudo lxc-attach -n h1 -- iperf3 -c 192.168.255.254 -p 5006 -u -b 10M -l 1200 -t 20 > /dev/null 2>&1 &
+  sleep 2
+  BYTES=$(kubectl exec -n $NS vnf-cpe-site1 -- sh -c "a=\$($RXB); sleep 6; b=\$($RXB); echo \$((b - a))")
+  wait
+  case "$BYTES" in ''|*[!0-9]*) BYTES=0 ;; esac   # si kubectl falla, cuenta 0 y la prueba sale FALLO
+  RX=$(( BYTES * 8 / 6 ))
   prueba "iperf3 sede 1: recibido $RX bps (3 a 6,8 Mbps)" \
     sh -c "[ $RX -ge 3000000 ] && [ $RX -le 6800000 ]"
 fi
@@ -121,4 +151,8 @@ done
 
 echo
 if [ $FALLOS -eq 0 ]; then echo "TODO CORRECTO"; else echo "$FALLOS pruebas han fallado"; fi
+if [ "$(kubelite)" != "$KUBELITE" ] || ! kubectl get --raw /readyz > /dev/null 2>&1; then
+  echo "AVISO: microk8s se ha reiniciado o no responde durante la verificación;"
+  echo "       los FALLO de pruebas con kubectl pueden no ser reales: repite"
+fi
 exit $FALLOS

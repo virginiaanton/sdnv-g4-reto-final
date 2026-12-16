@@ -1,0 +1,277 @@
+{
+  "uid": "reto-g4-isp",
+  "title": "Reto G4 · Tráfico de isp1 e isp2",
+  "description": "Tasa de entrada y salida de las interfaces en uso de isp1 e isp2 (gNMIc → Prometheus). ethernet-1/1 = ExtNet (central), ethernet-1/2 = Internet, ethernet-1/3 = NAT hacia la VM.",
+  "tags": [
+    "sdnv",
+    "reto",
+    "g4"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "isp1 · tráfico de entrada (bits/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-g4"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-g4"
+          },
+          "expr": "rate({__name__=~\".+_interface_statistics_in_octets\", source=\"isp1\", interface_name=~\"ethernet-1/[1-3]\"}[30s]) * 8",
+          "legendFormat": "{{interface_name}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "isp1 · tráfico de salida (bits/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-g4"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-g4"
+          },
+          "expr": "rate({__name__=~\".+_interface_statistics_out_octets\", source=\"isp1\", interface_name=~\"ethernet-1/[1-3]\"}[30s]) * 8",
+          "legendFormat": "{{interface_name}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "isp2 · tráfico de entrada (bits/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-g4"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-g4"
+          },
+          "expr": "rate({__name__=~\".+_interface_statistics_in_octets\", source=\"isp2\", interface_name=~\"ethernet-1/[1-3]\"}[30s]) * 8",
+          "legendFormat": "{{interface_name}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "isp2 · tráfico de salida (bits/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-g4"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-g4"
+          },
+          "expr": "rate({__name__=~\".+_interface_statistics_out_octets\", source=\"isp2\", interface_name=~\"ethernet-1/[1-3]\"}[30s]) * 8",
+          "legendFormat": "{{interface_name}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Paquetes por segundo de entrada (isp1 e isp2)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-g4"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "pps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-g4"
+          },
+          "expr": "rate({__name__=~\".+_interface_statistics_in_packets\", interface_name=~\"ethernet-1/[1-3]\"}[30s])",
+          "legendFormat": "{{source}} {{interface_name}}"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  }
+}
