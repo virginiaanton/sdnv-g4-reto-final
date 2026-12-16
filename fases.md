@@ -43,13 +43,13 @@ Fase 4  Entrega                         Las dos: US-40, US-41
 
 | Historia | Persona | Horas | Depende de | Marcas | Estado |
 | --- | --- | --- | --- | --- | --- |
-| [US-10 · Configuración de isp1 e isp2 por gNMI](historias/persona-a.md#us-10) | A | 4 | US-01 | bloqueante, entrega | Pendiente |
-| [US-11 · Comprobación del ISP con el servicio de la P3.2](historias/persona-a.md#us-11) | A | 2 | US-10 | entrega | Pendiente |
-| [US-12 · Tráfico de isp1 e isp2 en Prometheus](historias/persona-a.md#us-12) | A | 4 | US-10 | | Pendiente |
-| [US-13 · Notificaciones de telemetría en Kafka](historias/persona-a.md#us-13) | A | 2 | US-12 | | Pendiente |
-| [US-14 · Imágenes de access y cpe con Ryu](historias/persona-b.md#us-14) | B | 3 | US-01 | entrega | Pendiente |
-| [US-15 · Programa P4 de la KNF wan](historias/persona-b.md#us-15) | B | 6 | US-01 | bloqueante | Pendiente |
-| [US-16 · Imagen Docker de wan con BMv2](historias/persona-b.md#us-16) | B | 3 | US-15 | | Pendiente |
+| [US-10 · Configuración de isp1 e isp2 por gNMI](historias/persona-a.md#us-10) | A | 4 | US-01 | bloqueante, entrega | Hecho |
+| [US-11 · Comprobación del ISP con el servicio de la P3.2](historias/persona-a.md#us-11) | A | 2 | US-10 | entrega | Hecho |
+| [US-12 · Tráfico de isp1 e isp2 en Prometheus](historias/persona-a.md#us-12) | A | 4 | US-10 | | Hecho |
+| [US-13 · Notificaciones de telemetría en Kafka](historias/persona-a.md#us-13) | A | 2 | US-12 | | Hecho |
+| [US-14 · Imágenes de access y cpe con Ryu](historias/persona-b.md#us-14) | B | 3 | US-01 | entrega | Hecho |
+| [US-15 · Programa P4 de la KNF wan](historias/persona-b.md#us-15) | B | 6 | US-01 | bloqueante | Hecho |
+| [US-16 · Imagen Docker de wan con BMv2](historias/persona-b.md#us-16) | B | 3 | US-15 | | Hecho |
 
 **H1: Componentes listos.** s1 llega a isp1, isp2 y 8.8.8.8, y el servicio de la P3.2 funciona sobre el ISP nuevo; Prometheus dibuja con `rate()` el tráfico de las interfaces de los dos routers; Kafka recibe notificaciones periódicas y por cambios en *topics* separados; `vnf-access-of`, `vnf-cpe-of` y `vnf-wan-p4` están en Docker Hub; `sdedge.p4` compila y sus reglas se cargan sin errores.
 
@@ -57,11 +57,11 @@ Fase 4  Entrega                         Las dos: US-40, US-41
 
 | Historia | Persona | Horas | Depende de | Marcas | Estado |
 | --- | --- | --- | --- | --- | --- |
-| [US-20 · brint de access y cpe controlados por OpenFlow](historias/persona-a.md#us-20) | A | 4 | US-11, US-14 | integración, entrega | Pendiente |
-| [US-21 · Configurador de QoS de G4](historias/persona-a.md#us-21) | A | 3 | US-20 | | Pendiente |
-| [US-22 · Validación de la QoS con iperf3](historias/persona-a.md#us-22) | A | 3 | US-21 | | Pendiente |
-| [US-23 · KNF wan con BMv2 desplegada con Terraform](historias/persona-b.md#us-23) | B | 4 | US-11, US-16 | integración | Pendiente |
-| [US-24 · Controlador P4 y política SD-WAN](historias/persona-b.md#us-24) | B | 5 | US-23 | entrega | Pendiente |
+| [US-20 · brint de access y cpe controlados por OpenFlow](historias/persona-a.md#us-20) | A | 4 | US-11, US-14 | integración, entrega | Hecho |
+| [US-21 · Configurador de QoS de G4](historias/persona-a.md#us-21) | A | 3 | US-20 | | Hecho |
+| [US-22 · Validación de la QoS con iperf3](historias/persona-a.md#us-22) | A | 3 | US-21 | | Hecho |
+| [US-23 · KNF wan con BMv2 desplegada con Terraform](historias/persona-b.md#us-23) | B | 4 | US-11, US-16 | integración | Hecho |
+| [US-24 · Controlador P4 y política SD-WAN](historias/persona-b.md#us-24) | B | 5 | US-23 | entrega | Hecho |
 
 **H2: Servicio completo.** Un solo `terraform apply` despliega las tres KNF nuevas. Los `brint` tienen el controlador conectado, la QoS de G4 se cumple en las pruebas de iperf3 de las dos sedes, h1 → h2 va por el túnel VXLAN de Internet, t1 → t2 y t1 → voip-gw van por MPLS, y Internet sigue funcionando desde las dos sedes.
 
@@ -69,9 +69,9 @@ Fase 4  Entrega                         Las dos: US-40, US-41
 
 | Historia | Persona | Horas | Depende de | Marcas | Estado |
 | --- | --- | --- | --- | --- | --- |
-| [US-30 · Arranque y parada con un solo script](historias/persona-b.md#us-30) | B | 4 | US-13, US-21, US-24 | bloqueante | Pendiente |
-| [US-31 · Script de verificación automática](historias/persona-a.md#us-31) | A | 3 | US-22, US-24 | | Pendiente |
-| [US-32 · Panel de Grafana (opcional)](historias/persona-a.md#us-32) | A | 2 | US-12 | | Pendiente |
+| [US-30 · Arranque y parada con un solo script](historias/persona-b.md#us-30) | B | 4 | US-13, US-21, US-24 | bloqueante | Hecho |
+| [US-31 · Script de verificación automática](historias/persona-a.md#us-31) | A | 3 | US-22, US-24 | | Hecho |
+| [US-32 · Panel de Grafana (opcional)](historias/persona-a.md#us-32) | A | 2 | US-12 | | Hecho |
 | [US-33 · Despliegue desde cero, de punta a punta](plan.md#us-33) | A y B | 3 | US-30, US-31 | integración | Pendiente |
 
 **H3: Desde cero.** En una VM recién arrancada, `scripts/deploy-all.sh` lo levanta todo y `scripts/verify.sh` da todo correcto, en las dos VM.

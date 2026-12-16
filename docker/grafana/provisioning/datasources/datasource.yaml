@@ -1,0 +1,12 @@
+# Fuente de datos de Grafana: el Prometheus del mismo docker-compose (US-32)
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus-g4
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 10s

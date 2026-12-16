@@ -234,6 +234,12 @@ Los comandos para probar cada parte a mano, con lo que tienen que responder, est
 | gNMI de isp1 e isp2 | `clab-sdedge-nfv-internet-isp1:57400` y `...-isp2:57400` (`admin` / `NokiaSrl1!`) |
 | Kafka | contenedor `kafka`, puerto 9092 |
 
+Para ver tráfico en Grafana, por ejemplo de h1 a h2 (pasa por `isp1` e `isp2`; todos los hosts tienen un servidor iperf3 en el puerto 5201):
+
+```bash
+sudo lxc-attach -n h1 -- iperf3 -c 10.20.2.2 -u -b 5M -l 1200 -t 60
+```
+
 ## Resultados
 
 - **Despliegue desde cero:** `deploy-all.sh` deja el escenario listo en unos 3 minutos ([salida completa](docs/capturas/us-30-deploy-all.txt)).

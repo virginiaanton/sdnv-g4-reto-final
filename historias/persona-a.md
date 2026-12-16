@@ -22,15 +22,15 @@
 | Fase | Historia | Horas | Marcas | Estado |
 | --- | --- | --- | --- | --- |
 | 0 | [US-01 · Escenario de partida y datos del escenario](#us-01) | 2 | bloqueante | Pendiente |
-| 1 | [US-10 · Configuración de isp1 e isp2 por gNMI](#us-10) | 4 | bloqueante, entrega | Pendiente |
-| 1 | [US-11 · Comprobación del ISP con el servicio de la P3.2](#us-11) | 2 | entrega | Pendiente |
-| 1 | [US-12 · Tráfico de isp1 e isp2 en Prometheus](#us-12) | 4 | | Pendiente |
-| 1 | [US-13 · Notificaciones de telemetría en Kafka](#us-13) | 2 | | Pendiente |
-| 2 | [US-20 · brint de access y cpe controlados por OpenFlow](#us-20) | 4 | integración, entrega | Pendiente |
-| 2 | [US-21 · Configurador de QoS de G4](#us-21) | 3 | | Pendiente |
-| 2 | [US-22 · Validación de la QoS con iperf3](#us-22) | 3 | | Pendiente |
-| 3 | [US-31 · Script de verificación automática](#us-31) | 3 | | Pendiente |
-| 3 | [US-32 · Panel de Grafana (opcional)](#us-32) | 2 | | Pendiente |
+| 1 | [US-10 · Configuración de isp1 e isp2 por gNMI](#us-10) | 4 | bloqueante, entrega | Hecho |
+| 1 | [US-11 · Comprobación del ISP con el servicio de la P3.2](#us-11) | 2 | entrega | Hecho |
+| 1 | [US-12 · Tráfico de isp1 e isp2 en Prometheus](#us-12) | 4 | | Hecho |
+| 1 | [US-13 · Notificaciones de telemetría en Kafka](#us-13) | 2 | | Hecho |
+| 2 | [US-20 · brint de access y cpe controlados por OpenFlow](#us-20) | 4 | integración, entrega | Hecho |
+| 2 | [US-21 · Configurador de QoS de G4](#us-21) | 3 | | Hecho |
+| 2 | [US-22 · Validación de la QoS con iperf3](#us-22) | 3 | | Hecho |
+| 3 | [US-31 · Script de verificación automática](#us-31) | 3 | | Hecho |
+| 3 | [US-32 · Panel de Grafana (opcional)](#us-32) | 2 | | Hecho |
 
 ---
 
@@ -70,7 +70,7 @@ Cada una en su VM:
 <a id="us-10"></a>
 ### US-10 · Configuración de isp1 e isp2 por gNMI
 
-**Estado:** Pendiente · **Horas:** 4 · **Depende de:** US-01 · **Bloquea a:** US-11, US-12, US-23
+**Estado:** Hecho · **Horas:** 4 · **Depende de:** US-01 · **Bloquea a:** US-11, US-12, US-23
 
 Como operadora del ISP, quiero que las direcciones y rutas de isp1 e isp2 se configuren por gNMI al desplegar Containerlab, para no tocar la CLI de los routers a mano.
 
@@ -115,7 +115,7 @@ Pasos:
 <a id="us-11"></a>
 ### US-11 · Comprobación del ISP con el servicio de la P3.2
 
-**Estado:** Pendiente · **Horas:** 2 · **Depende de:** US-10 · **Bloquea a:** US-20, US-23
+**Estado:** Hecho · **Horas:** 2 · **Depende de:** US-10 · **Bloquea a:** US-20, US-23
 
 Antes de cambiar nada en las KNF, se despliega el servicio de la P3.2 tal cual sobre el ISP nuevo. Así, si algo falla después, se sabe que no es el ISP.
 
@@ -133,7 +133,7 @@ Antes de cambiar nada en las KNF, se despliega el servicio de la P3.2 tal cual s
 <a id="us-12"></a>
 ### US-12 · Tráfico de isp1 e isp2 en Prometheus
 
-**Estado:** Pendiente · **Horas:** 4 · **Depende de:** US-10 · **Bloquea a:** US-13, US-32
+**Estado:** Hecho · **Horas:** 4 · **Depende de:** US-10 · **Bloquea a:** US-13, US-32
 
 Como operadora del ISP, quiero ver en Prometheus la tasa de bits o paquetes de entrada y salida de las interfaces de isp1 e isp2.
 
@@ -158,7 +158,7 @@ Como operadora del ISP, quiero ver en Prometheus la tasa de bits o paquetes de e
 <a id="us-13"></a>
 ### US-13 · Notificaciones de telemetría en Kafka
 
-**Estado:** Pendiente · **Horas:** 2 · **Depende de:** US-12
+**Estado:** Hecho · **Horas:** 2 · **Depende de:** US-12
 
 Como operadora del ISP, quiero que las notificaciones periódicas y las de cambio de estado se publiquen en Kafka en *topics* distintos (D-010).
 
@@ -181,7 +181,7 @@ Como operadora del ISP, quiero que las notificaciones periódicas y las de cambi
 <a id="us-20"></a>
 ### US-20 · brint de access y cpe controlados por OpenFlow
 
-**Estado:** Pendiente · **Horas:** 4 · **Depende de:** US-11, US-14 · **Bloquea a:** US-21
+**Estado:** Hecho · **Horas:** 4 · **Depende de:** US-11, US-14 · **Bloquea a:** US-21
 
 Como operadora del servicio, quiero que los `brint` de `access` y `cpe` sean switches OpenFlow 1.3 controlados por un Ryu local, para poder aplicarles QoS por la API REST (D-001).
 
@@ -210,7 +210,7 @@ En `tf/vnf-access.tf` y `tf/vnf-cpe.tf`:
 <a id="us-21"></a>
 ### US-21 · Configurador de QoS de G4
 
-**Estado:** Pendiente · **Horas:** 3 · **Depende de:** US-20 · **Bloquea a:** US-22, US-30
+**Estado:** Hecho · **Horas:** 3 · **Depende de:** US-20 · **Bloquea a:** US-22, US-30
 
 Como operadora del servicio, quiero un script que aplique por la API REST de Ryu los requisitos de G4: la subida de cada sede hacia 192.168.255.254 no pasa de 6,5 Mbps y el tráfico al puerto 5005 tiene al menos 2.600 kbps. Diseño en D-003 y D-004.
 
@@ -242,7 +242,7 @@ Cada respuesta se comprueba con `jq` y el script sale con error si alguna no es 
 <a id="us-22"></a>
 ### US-22 · Validación de la QoS con iperf3
 
-**Estado:** Pendiente · **Horas:** 3 · **Depende de:** US-21
+**Estado:** Hecho · **Horas:** 3 · **Depende de:** US-21
 
 Como profesora en el examen, quiero ver con iperf3 que se cumplen los requisitos de G4.
 
@@ -270,7 +270,7 @@ Como profesora en el examen, quiero ver con iperf3 que se cumplen los requisitos
 <a id="us-31"></a>
 ### US-31 · Script de verificación automática
 
-**Estado:** Pendiente · **Horas:** 3 · **Depende de:** US-22, US-24 · **Bloquea a:** US-33
+**Estado:** Hecho · **Horas:** 3 · **Depende de:** US-22, US-24 · **Bloquea a:** US-33
 
 `scripts/verify.sh`, que se lanza en la VM e imprime CORRECTO o FALLO por cada prueba:
 - Pods `access`, `cpe` y `wan` de las dos sedes en *Running*.
@@ -286,7 +286,7 @@ Como profesora en el examen, quiero ver con iperf3 que se cumplen los requisitos
 <a id="us-32"></a>
 ### US-32 · Panel de Grafana (opcional)
 
-**Estado:** Pendiente · **Horas:** 2 · **Depende de:** US-12
+**Estado:** Hecho · **Horas:** 2 · **Depende de:** US-12
 
 Solo si al empezar la fase 3 todo lo mínimo funciona (D-011). Grafana como un servicio más de `docker-compose.yaml` (puerto 3000), con la fuente de datos Prometheus y el panel cargados con ficheros de *provisioning* en `docker/grafana/`, para que aparezcan sin configurar nada en la web. Panel con la tasa de entrada y salida por interfaz de cada router.
 
