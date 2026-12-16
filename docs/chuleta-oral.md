@@ -4,6 +4,68 @@ Todos los comandos para comprobar cada parte del repositorio, con lo que hay que
 
 [Volver al README](../README.md)
 
+## Direcciones IP del escenario
+
+| Equipo | Interfaz o papel | Sede 1 | Sede 2 |
+| --- | --- | --- | --- |
+| hX (PC) | LAN de la sede | 10.20.1.2 | 10.20.2.2 |
+| tX (teléfono) | LAN de la sede | 10.20.1.200 | 10.20.2.200 |
+| Teléfonos (prefijo) | lo que la `wan` manda por MPLS | 10.20.1.192/26 | 10.20.2.192/26 |
+| rX | LAN de la sede | 10.20.1.1 | 10.20.2.1 |
+| rX | red corporativa (MPLS) | 10.20.0.1 | 10.20.0.2 |
+| rX | hacia la `cpe` (Internet) | 192.168.255.253 | 192.168.255.253 |
+| bcgX | AccessNetX | 10.255.0.2 | 10.255.0.2 |
+| `access` | `netX` (AccessNetX) | 10.255.0.1 | 10.255.0.1 |
+| `cpe` | `brint` (destino de la QoS) | 192.168.255.254 | 192.168.255.254 |
+| `cpe` | `netX`, pública (ExtNetX) | 10.100.1.1 | 10.100.2.1 |
+| ispX | `ethernet-1/1` (ExtNetX) | 10.100.1.254/24 | 10.100.2.254/24 |
+| ispX | `ethernet-1/2` (Internet) | 10.100.3.1/24 | 10.100.3.2/24 |
+| ispX | `ethernet-1/3` (NAT de la VM) | 10.0.0.1/30 | 10.0.0.5/30 |
+| VM | otro extremo de `ethernet-1/3` | 10.0.0.2 (`isp1_e1-1`) | 10.0.0.6 (`isp2_e1-1`) |
+
+| Equipo | Dirección |
+| --- | --- |
+| voip-gw | 10.20.0.254, MAC 00:00:00:00:00:20 (MplsWan) |
+| s1 | 10.100.3.3 (Internet) |
+| Destino externo de prueba | 8.8.8.8 |
+| Gestión de Containerlab | 172.20.20.0/24 (`mgmt0` de isp1, isp2 y s1) |
+| `eth0` de los pods | cambia en cada despliegue (10.1.x.x, Calico): `kubectl get pods -n $SDWNS -o wide` |
+
+## Puertos
+
+| Qué | Dónde | Puerto |
+| --- | --- | --- |
+| gNMI de isp1 e isp2 | `clab-sdedge-nfv-internet-ispX` | 57400 |
+| Prometheus | VM | 9090 |
+| Grafana | VM | 3000 |
+| Kafka | contenedor `kafka` | 9092 |
+| Zookeeper | contenedor `zookeeper` | 2181 |
+| Consul (registro de gNMIc para Prometheus) | VM | 8500 |
+| Salida Prometheus de gNMIc | contenedor `gnmic` | 9804 |
+| API REST de Ryu | dentro de `access` y `cpe` | 8080 |
+| API REST de Ryu en `access` (NodePort) | VM | 31890 (sede 1), 31891 (sede 2) |
+| API REST de Ryu en `cpe` (NodePort) | VM | 31892 (sede 1), 31893 (sede 2) |
+| OpenFlow (Ryu ↔ `brint`) | dentro de `access` y `cpe`, `127.0.0.1` | 6633 |
+| OVSDB (Ryu crea las colas) | dentro de `access` y `cpe` | 6632 |
+| Thrift de BMv2 (`simple_switch_CLI`) | dentro de la `wan` | 9090 |
+| Servidor iperf3 de los hosts | h1, h2, t1, t2, voip-gw | 5201 |
+| Pruebas de QoS (iperf3 en la `cpe`) | 192.168.255.254 | 5005 (cola 1), 5006 (cola 0) |
+
+| Túnel VXLAN | Extremos | VNI | Puerto UDP |
+| --- | --- | --- | --- |
+| `vxlan1` | bcg ↔ `access` (`brwan`) | 1 | 4789 |
+| `vxlan2` | bcg ↔ `access` (`brint`) | 2 | 8742 |
+| `axswan` | `access` ↔ `wan` | 3 | 4788 |
+| `axscpe` | `access` ↔ `cpe` (aquí van las colas) | 4 | 8742 |
+| `cpewan` | `cpe` ↔ `wan` | 5 | 8741 |
+| `sr1sr2` | `cpe` sede 1 ↔ `cpe` sede 2, por Internet | 12 | 8742 |
+
+| Puerto de BMv2 (`wan`) | Interfaz | Hacia |
+| --- | --- | --- |
+| 1 | `axswan` | la sede (`access`) |
+| 2 | `net1` | red MPLS |
+| 3 | `cpewan` | la `cpe` e Internet |
+
 ## Índice
 
 0. [Antes de nada](#0-antes-de-nada)
@@ -22,7 +84,6 @@ Todos los comandos para comprobar cada parte del repositorio, con lo que hay que
 13. [KNF wan con BMv2 y controlador P4](#13-knf-wan-con-bmv2-y-controlador-p4)
 14. [Política SD-WAN: por dónde va cada tráfico](#14-política-sd-wan-por-dónde-va-cada-tráfico)
 15. [Si algo falla](#15-si-algo-falla)
-16. [Herramientas del repositorio](#16-herramientas-del-repositorio)
 
 ---
 
@@ -46,12 +107,7 @@ Vale para todos los apartados:
   GNMIC="gnmic -u admin -p NokiaSrl1! --skip-verify -e json_ietf"
   ```
 
-| Sede X | hX (PC) | tX (teléfono) | rX | `cpe` (brint) | `cpe` (pública) | ispX |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | 10.20.1.2 | 10.20.1.200 | 10.20.1.1 | 192.168.255.254 | 10.100.1.1 | 10.100.1.254 |
-| 2 | 10.20.2.2 | 10.20.2.200 | 10.20.2.1 | 192.168.255.254 | 10.100.2.1 | 10.100.2.254 |
-
-voip-gw: 10.20.0.254 (MAC 00:00:00:00:00:20). s1: 10.100.3.3. Más datos en [`datos-escenario.md`](datos-escenario.md).
+Direcciones y puertos: tablas del principio. Más datos en [`datos-escenario.md`](datos-escenario.md).
 
 ---
 
@@ -1004,32 +1060,3 @@ sudo lxc-attach -n t1 -- iperf3 -c 10.20.2.200 -b 1M -t 2    # por MPLS
 | Tabla P4 vacía o con otro número de entradas | 13.2 | `p4/controller/p4-controller.sh <sede>` |
 | Se cambió `vnf-wan.tf` y `access`/`cpe` no llegan a la `wan` | La IP del pod `wan` ha cambiado | `terraform destroy` y `terraform apply` (no solo `apply`) |
 | Si cambiara la IP de `eth0` de la VM | `kubectl` no conecta por el certificado | `sudo rm /var/snap/microk8s/current/var/lock/no-cert-reissue`, esperar a que microk8s lo rehaga y volver a crearlo |
-
----
-
-## 16. Herramientas del repositorio
-
-### 16.1 Marcar historias como hechas
-
-```bash
-python3 scripts/us-done.py 33          # US-33 -> Hecho
-python3 scripts/us-done.py --undo 33   # vuelve a Pendiente
-```
-**Respuesta:** `US-33: Pendiente -> Hecho`, los ficheros cambiados (`tareas.md`, `fases.md`, `plan.md`...) y `N marcas actualizadas`. Si ya estaba: `no ha cambiado nada`.
-
-### 16.2 Antes de un commit con Terraform
-
-```bash
-cd tf && terraform fmt -recursive && terraform validate && cd ..
-git status
-```
-**Respuesta:** `Success! The configuration is valid.` y en `git status` ningún `*.tfstate`, `.terraform/` ni `p4/build/`.
-
-### 16.3 Consolas de Containerlab
-
-```bash
-clab/sdw-clab-consoles.sh open                                   # isp1, isp2 y s1
-clab/sdw-clab-consoles.sh open clab-sdedge-nfv-internet-isp1     # solo una
-clab/sdw-clab-consoles.sh close
-```
-**Respuesta:** se abren terminales con `sr_cli` en los routers y `bash` en s1.
